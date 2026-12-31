@@ -1,23 +1,35 @@
+<div align="center">
+
 # WEEK 02 — DIGITAL DESIGN & RISC-V LAB
 
-A complete set of notes for the four Week 2 practical topics. Each section includes the concept, important equations, a visual block diagram, an example, and points to verify during simulation.
+**Digital Logic • Combinational Circuits • Sequential Circuits • RISC-V Pipeline**
 
-## Contents
-
-1. [Fundamental Logic Gates](#section-1--fundamental-logic-gates)
-2. [Combinational Circuit Design](#section-2--combinational-circuit-design)
-3. [Sequential Circuit Design](#section-3--sequential-circuit-design)
-4. [RISC-V Architecture and Pipelining](#section-4--risc-v-architecture-and-pipelining)
+</div>
 
 ---
 
-# Section 1 — Fundamental Logic Gates
+> [!NOTE]
+> **Week 2 learning notes**
+> This README brings together the four Week 2 topics in one place. It keeps the concepts, equations, truth tables, Verilog examples, block diagrams, instruction examples, and verification guidance together so the topics can be studied and revised without switching between files.
 
-## 1.1 Introduction
+## Contents
+
+| Part | Topic | Coverage |
+|---|---|---|
+| **A** | Fundamental Logic Gates | Boolean operations, truth tables, Boolean algebra, universal gates, Verilog and simulation |
+| **B** | Combinational Circuit Design | Half/Full Adders, MUX, Pythagorean arithmetic, FPGA multiplication and ripple-carry adder |
+| **C** | Sequential Circuit Design | Clock, D flip-flop, Fibonacci generator, validity signal, timing and verification |
+| **D** | RISC-V Architecture and Pipelining | Processor datapath, five-stage pipeline, hazards, forwarding, stalls, flushes and performance |
+
+---
+
+## Part A — Fundamental Logic Gates
+
+### 1.1 Introduction
 
 Digital circuits use binary values: **0 (LOW)** and **1 (HIGH)**. A logic gate performs a Boolean operation on one or more inputs and produces a binary output. Logic gates are the basic building blocks of processors, memory, controllers, and arithmetic circuits.
 
-## 1.2 Types of logic gates
+### 1.2 Types of logic gates
 
 | Gate | Boolean expression | Output condition |
 |---|---|---|
@@ -29,7 +41,7 @@ Digital circuits use binary values: **0 (LOW)** and **1 (HIGH)**. A logic gate p
 | XOR | `Y = A ⊕ B` | 1 when inputs are different |
 | XNOR | `Y = (A ⊕ B)̅` | 1 when inputs are equal |
 
-### Logic-gate overview
+#### Logic-gate overview
 
 ```mermaid
 flowchart LR
@@ -48,9 +60,9 @@ flowchart LR
 
 NAND is the inverse of AND, NOR is the inverse of OR, and XNOR is the inverse of XOR.
 
-## 1.3 Truth tables
+### 1.3 Truth tables
 
-### Two-input gates
+#### Two-input gates
 
 | A | B | AND | OR | NAND | NOR | XOR | XNOR |
 |---:|---:|---:|---:|---:|---:|---:|---:|
@@ -59,14 +71,14 @@ NAND is the inverse of AND, NOR is the inverse of OR, and XNOR is the inverse of
 | 1 | 0 | 0 | 1 | 1 | 0 | 1 | 0 |
 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 |
 
-### NOT gate
+#### NOT gate
 
 | A | NOT A |
 |---:|---:|
 | 0 | 1 |
 | 1 | 0 |
 
-## 1.4 Boolean algebra
+### 1.4 Boolean algebra
 
 Boolean algebra is used to represent and simplify digital logic.
 
@@ -88,7 +100,7 @@ Boolean algebra is used to represent and simplify digital logic.
 
 **Universal gates:** NAND and NOR are universal gates because any Boolean function can be built using only NAND gates or only NOR gates.
 
-## 1.5 Verilog implementation
+### 1.5 Verilog implementation
 
 ```verilog
 module logic_gates(
@@ -108,7 +120,7 @@ endmodule
 
 A testbench should apply the four input combinations: 00, 01, 10, and 11. Compare every output with the truth table.
 
-## 1.6 Gate implementation using NAND and NOR
+### 1.6 Gate implementation using NAND and NOR
 
 NAND and NOR are universal gates. The following identities show how to build the basic operations using only one type of universal gate.
 
@@ -124,7 +136,7 @@ NAND and NOR are universal gates. The following identities show how to build the
 | A OR B | (A NOR B) NOR (A NOR B) |
 | A AND B | (A NOR A) NOR (B NOR B) |
 
-### Gate testbench example
+#### Gate testbench example
 
 ```verilog
 `timescale 1ns/1ps
@@ -150,7 +162,7 @@ module tb_logic_gates;
 endmodule
 ```
 
-### Simulation checklist
+#### Simulation checklist
 
 - Confirm the design and testbench compile without errors.
 - Apply all four input pairs.
@@ -158,7 +170,7 @@ endmodule
 - Inspect transitions in the waveform and label A, B, and all outputs.
 - If an output differs, check the Boolean expression, operator, and port connection.
 
-## 1.7 Applications
+### 1.7 Applications
 
 - **AND:** enabling signals and masking.
 - **OR:** combining requests and control signals.
@@ -171,7 +183,7 @@ endmodule
 
 ---
 
-# Section 2 — Combinational Circuit Design
+## Part B — Combinational Circuit Design
 
 ## 2.1 Introduction
 
@@ -270,7 +282,7 @@ module full_adder(
 endmodule
 ```
 
-### Half Adder vs Full Adder
+#### Half Adder vs Full Adder
 
 | Feature | Half Adder | Full Adder |
 |---|---|---|
@@ -285,7 +297,7 @@ Multiple Full Adders can be connected to form a **ripple-carry adder**. The carr
 
 A multiplexer selects one data input and transfers it to a single output. Select lines determine which input is chosen.
 
-### 2-to-1 MUX
+#### 2-to-1 MUX
 
 - S=0 selects I0.
 - S=1 selects I1.
@@ -313,7 +325,7 @@ module mux2to1(
 endmodule
 ```
 
-### 4-to-1 MUX
+#### 4-to-1 MUX
 
 A 4-to-1 MUX has four data inputs and two select lines.
 
@@ -482,7 +494,7 @@ endmodule
 
 ---
 
-# Section 3 — Sequential Circuit Design
+## Part C — Sequential Circuit Design
 
 ## 3.1 Introduction
 
@@ -634,7 +646,7 @@ sequenceDiagram
 
 A reset should establish the initial state before normal operation. If reset is synchronous, it is sampled at the active clock edge; if asynchronous, it can assert independently of the clock.
 
-### Fibonacci state update
+#### Fibonacci state update
 
 For old register values A and B, the next state is:
 
@@ -681,7 +693,7 @@ module tb_sequential;
 endmodule
 ```
 
-### Simulation checklist
+#### Simulation checklist
 
 - Show clock, reset, enable, Fibonacci output, valid_in, and valid_out in the waveform.
 - Confirm reset drives the outputs/state to their defined initial values.
@@ -702,7 +714,7 @@ endmodule
 
 ---
 
-# Section 4 — RISC-V Architecture and Pipelining
+## Part D — RISC-V Architecture and Pipelining
 
 ## 4.1 Introduction to RISC-V
 
@@ -758,7 +770,7 @@ A common educational RISC pipeline has five stages:
 | MEM | Memory Access | Read or write data memory when needed |
 | WB | Write Back | Write result to destination register |
 
-### Five-stage pipeline diagram
+#### Five-stage pipeline diagram
 
 ```mermaid
 flowchart LR
@@ -794,7 +806,7 @@ This assumes no stalls, flushes, or memory delays. Pipelining improves **through
 
 A hazard is a condition that prevents an instruction from proceeding in the intended pipeline flow.
 
-### Data hazard
+#### Data hazard
 
 A data hazard occurs when an instruction needs a value that an earlier instruction has not yet made available.
 
@@ -807,7 +819,7 @@ The second instruction needs the x5 value produced by the first.
 
 **Handling methods:** forwarding, stalling, and compiler instruction scheduling. A load-use dependency may still need a stall in a basic five-stage pipeline.
 
-### Control hazard
+#### Control hazard
 
 A control hazard occurs when the next instruction address depends on a branch or jump decision.
 
@@ -819,7 +831,7 @@ The processor may fetch sequential instructions before it knows whether the bran
 
 **Handling methods:** branch prediction, stalling, and flushing incorrectly fetched instructions.
 
-### Structural hazard
+#### Structural hazard
 
 A structural hazard occurs when two operations need the same hardware resource at the same time. For example, instruction fetch and data access may conflict if they share one memory port.
 
@@ -893,7 +905,7 @@ The exact available instruction set depends on the implemented RISC-V extensions
 - **U-type:** upper immediate operations.
 - **J-type:** unconditional jump with link.
 
-### Instruction-format overview
+#### Instruction-format overview
 
 ```mermaid
 flowchart TD
@@ -967,23 +979,12 @@ Check that instructions advance through the five stages, register writes are cor
 
 ---
 
-# Week 02 — Quick Revision
+---
 
-| Section | Topics |
-|---|---|
-| 1. Logic Gates | AND, OR, NOT, NAND, NOR, XOR, XNOR, Boolean algebra, truth tables |
-| 2. Combinational Circuits | Half Adder, Full Adder, MUX, Pythagorean arithmetic, FPGA multiplication |
-| 3. Sequential Circuits | Clock, D flip-flop, reset, Fibonacci sequence, validity |
-| 4. RISC-V Pipelining | Processor components, five stages, instruction flow, hazards, forwarding, stall, flush |
+<div align="center">
 
-## Practical verification checklist
+**END OF WEEK 02 — DIGITAL DESIGN & RISC-V LAB**
 
-- [ ] Compile and simulate the logic-gate module and check all input combinations.
-- [ ] Verify Half Adder and Full Adder truth tables.
-- [ ] Test the MUX select combinations.
-- [ ] Check the arithmetic result and multiplier output for selected test values.
-- [ ] Verify Fibonacci sequence updates and reset behaviour.
-- [ ] Verify registered validity behaviour.
-- [ ] Trace instructions through the pipeline and check dependencies and hazard handling.
+*Four topics • One consolidated README • Concepts, diagrams, code and verification*
 
-**Note:** Diagrams in this README are conceptual learning diagrams. Simulation results should be recorded only after running the actual design in the selected HDL/FPGA tool.
+</div>
