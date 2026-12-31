@@ -108,7 +108,57 @@ endmodule
 
 A testbench should apply the four input combinations: 00, 01, 10, and 11. Compare every output with the truth table.
 
-## 1.6 Applications
+## 1.6 Gate implementation using NAND and NOR
+
+NAND and NOR are universal gates. The following identities show how to build the basic operations using only one type of universal gate.
+
+| Required operation | NAND-only implementation |
+|---|---|
+| NOT A | A NAND A |
+| A AND B | (A NAND B) NAND (A NAND B) |
+| A OR B | (A NAND A) NAND (B NAND B) |
+
+| Required operation | NOR-only implementation |
+|---|---|
+| NOT A | A NOR A |
+| A OR B | (A NOR B) NOR (A NOR B) |
+| A AND B | (A NOR A) NOR (B NOR B) |
+
+### Gate testbench example
+
+```verilog
+`timescale 1ns/1ps
+module tb_logic_gates;
+    reg A, B;
+    wire and_y, or_y, not_a, nand_y, nor_y, xor_y, xnor_y;
+
+    logic_gates dut(
+        .A(A), .B(B), .and_y(and_y), .or_y(or_y),
+        .not_a(not_a), .nand_y(nand_y), .nor_y(nor_y),
+        .xor_y(xor_y), .xnor_y(xnor_y)
+    );
+
+    initial begin
+        $monitor("A=%b B=%b AND=%b OR=%b NOT_A=%b NAND=%b NOR=%b XOR=%b XNOR=%b",
+                 A, B, and_y, or_y, not_a, nand_y, nor_y, xor_y, xnor_y);
+        A=0; B=0; #10;
+        A=0; B=1; #10;
+        A=1; B=0; #10;
+        A=1; B=1; #10;
+        $finish;
+    end
+endmodule
+```
+
+### Simulation checklist
+
+- Confirm the design and testbench compile without errors.
+- Apply all four input pairs.
+- Check every output against the truth table.
+- Inspect transitions in the waveform and label A, B, and all outputs.
+- If an output differs, check the Boolean expression, operator, and port connection.
+
+## 1.7 Applications
 
 - **AND:** enabling signals and masking.
 - **OR:** combining requests and control signals.
@@ -343,7 +393,84 @@ The product is 8 bits wide because the maximum unsigned 4-bit product is 15 × 1
 
 **Design points:** choose correct operand widths, decide signed or unsigned operation, check overflow, and inspect FPGA synthesis/resource reports when available.
 
-## 2.7 Verification
+## 2.7 Ripple-carry adder
+
+A multi-bit ripple-carry adder connects Full Adders in series. Each stage adds one pair of bits and the carry from the previous stage.
+
+```mermaid
+flowchart LR
+    C0["Cin"] --> FA0["Full Adder bit 0"]
+    A0["A0"] --> FA0
+    B0["B0"] --> FA0
+    FA0 --> S0["S0"]
+    FA0 --> C1["Carry 1"]
+    C1 --> FA1["Full Adder bit 1"]
+    A1["A1"] --> FA1
+    B1["B1"] --> FA1
+    FA1 --> S1["S1"]
+    FA1 --> C2["Carry out"]
+```
+
+The carry must propagate from the least significant stage towards the most significant stage. This makes the circuit simple, but the delay increases as the number of bits increases.
+
+## 2.8 Testbench example — adders
+
+```verilog
+`timescale 1ns/1ps
+module tb_adders;
+    reg A, B, Cin;
+    wire hs, hc, fs, fc;
+
+    half_adder ha(.A(A), .B(B), .Sum(hs), .Carry(hc));
+    full_adder fa(.A(A), .B(B), .Cin(Cin), .Sum(fs), .Cout(fc));
+
+    integer i;
+    initial begin
+        for (i=0; i<8; i=i+1) begin
+            {A, B, Cin} = i;
+            #10;
+            $display("A=%b B=%b Cin=%b | HA: S=%b C=%b | FA: S=%b C=%b",
+                     A, B, Cin, hs, hc, fs, fc);
+        end
+        $finish;
+    end
+endmodule
+```
+
+The Half Adder outputs are independent of Cin, so each A/B pair appears twice in this combined test.
+
+## 2.9 Testbench example — MUX and multiplier
+
+```verilog
+`timescale 1ns/1ps
+module tb_mux_multiplier;
+    reg [3:0] I, A, B;
+    reg [1:0] S;
+    wire Y;
+    wire [7:0] Product;
+    integer i;
+
+    mux4to1 mux(.I(I), .S(S), .Y(Y));
+    multiplier mul(.A(A), .B(B), .Product(Product));
+
+    initial begin
+        I = 4'b1010;
+        for (i=0; i<4; i=i+1) begin
+            S = i; #10;
+            $display("S=%b Y=%b", S, Y);
+        end
+        A=4'd3; B=4'd5; #10;
+        $display("3 x 5 = %0d", Product);
+        A=4'd15; B=4'd15; #10;
+        $display("15 x 15 = %0d", Product);
+        $finish;
+    end
+endmodule
+```
+
+**Important:** These testbenches are examples. Adjust module names and port names to match the actual design files in your project.
+
+## 2.10 Verification
 
 1. Test all four Half Adder input combinations.
 2. Test all eight Full Adder combinations.
@@ -490,7 +617,79 @@ This circuit registers the input validity indication on the rising clock edge.
 
 In a ready/valid interface, a transfer normally occurs when both ready and valid are asserted.
 
-## 3.6 Verification
+## 3.6 Timing and state diagrams
+
+A sequential circuit must be understood over time. The following is a conceptual positive-edge-triggered D flip-flop timing relationship.
+
+```mermaid
+sequenceDiagram
+    participant CLK as Clock
+    participant D as Data input D
+    participant Q as Stored output Q
+    Note over CLK,Q: Q captures D at each rising clock edge
+    CLK->>Q: Rising edge
+    D->>Q: Value sampled
+    Note over Q: Q holds the sampled value until next active edge
+```
+
+A reset should establish the initial state before normal operation. If reset is synchronous, it is sampled at the active clock edge; if asynchronous, it can assert independently of the clock.
+
+### Fibonacci state update
+
+For old register values A and B, the next state is:
+
+- A(next) = B
+- B(next) = A + B
+
+Both right-hand sides use the old values when nonblocking assignments are used in a clocked Verilog block.
+
+## 3.7 Testbench example — Fibonacci and validity
+
+```verilog
+`timescale 1ns/1ps
+module tb_sequential;
+    reg clk = 0;
+    reg reset = 1;
+    reg enable = 0;
+    reg valid_in = 0;
+    wire [15:0] fib;
+    wire valid_out;
+
+    fibonacci_generator fg(
+        .clk(clk), .reset(reset), .enable(enable), .fib(fib)
+    );
+    validity_register vr(
+        .clk(clk), .reset(reset),
+        .valid_in(valid_in), .valid_out(valid_out)
+    );
+
+    always #5 clk = ~clk;
+
+    initial begin
+        #12 reset = 0;
+        enable = 1;
+        valid_in = 1;
+        repeat (9) begin
+            @(posedge clk);
+            #1 $display("time=%0t fib=%0d valid_out=%b", $time, fib, valid_out);
+        end
+        enable = 0;
+        valid_in = 0;
+        repeat (2) @(posedge clk);
+        #1 $finish;
+    end
+endmodule
+```
+
+### Simulation checklist
+
+- Show clock, reset, enable, Fibonacci output, valid_in, and valid_out in the waveform.
+- Confirm reset drives the outputs/state to their defined initial values.
+- Confirm the Fibonacci state holds when enable is low.
+- Confirm valid_out changes only on the active clock edge in this synchronous example.
+- Check the sequence values in decimal and binary.
+
+## 3.8 Verification
 
 1. Generate a clock in the testbench.
 2. Apply reset and confirm the registers start from known values.
@@ -670,7 +869,85 @@ sub  x4, x3, x1
 
 The third instruction depends on the first two, and the fourth depends on the third. The pipeline must use the correct operand values through forwarding, stalls, or both.
 
-## 4.9 Pipeline verification
+## 4.9 RISC-V register and instruction basics
+
+The base integer RISC-V register file contains 32 integer registers, named x0 through x31. Register x0 always reads as zero. The remaining registers are general-purpose; software conventions assign common roles such as return address, stack pointer, and argument registers.
+
+| Register | Common ABI name | Typical role |
+|---|---|---|
+| x0 | zero | Constant zero |
+| x1 | ra | Return address |
+| x2 | sp | Stack pointer |
+| x5–x7 | t0–t2 | Temporary registers |
+| x8 | s0/fp | Saved register / frame pointer |
+| x10–x17 | a0–a7 | Function arguments / return values |
+| x18–x27 | s2–s11 | Saved registers |
+| x28–x31 | t3–t6 | Temporary registers |
+
+The exact available instruction set depends on the implemented RISC-V extensions. Common instruction groups include:
+
+- **R-type:** register-register arithmetic and logical operations.
+- **I-type:** immediate operations and loads.
+- **S-type:** stores.
+- **B-type:** conditional branches.
+- **U-type:** upper immediate operations.
+- **J-type:** unconditional jump with link.
+
+### Instruction-format overview
+
+```mermaid
+flowchart TD
+    I["RISC-V instruction"] --> R["R-type: register operands"]
+    I --> IM["I-type: immediate / load"]
+    I --> S["S-type: store"]
+    I --> B["B-type: conditional branch"]
+    I --> U["U-type: upper immediate"]
+    I --> J["J-type: jump"]
+```
+
+## 4.10 Pipeline stage responsibilities
+
+| Stage | Typical work | Important values |
+|---|---|---|
+| IF | Select PC, fetch instruction, calculate sequential PC | PC, instruction, PC+4 |
+| ID | Decode opcode, read registers, generate immediate and control | rs1, rs2, rd, immediate |
+| EX | Select ALU operands, execute operation, calculate branch/address | ALU result, branch decision |
+| MEM | Perform load/store access or pass result onward | memory address, write data, read data |
+| WB | Select result and write destination register | write-back data, rd, RegWrite |
+
+Not every instruction uses every stage in the same way. For example, an arithmetic instruction does not need a data-memory read, while a store does not write a result back to the register file.
+
+## 4.11 Read-after-write dependency example
+
+```asm
+lw   x5, 0(x1)
+add  x6, x5, x2
+```
+
+The ADD needs the value loaded into x5 by the previous instruction. In a basic five-stage pipeline, the load data may not be available early enough for the immediately following ADD's EX stage. A load-use stall is therefore commonly needed, followed by forwarding or register-file use when the data becomes available. Exact timing depends on the processor implementation.
+
+## 4.12 Pipeline control and valid bits
+
+Pipeline registers may carry a valid bit alongside instruction data and control signals. When a stage contains a bubble or a flushed instruction, its valid bit is cleared so that the instruction does not cause architectural side effects.
+
+```mermaid
+flowchart LR
+    V1["IF/ID valid"] --> V2["ID/EX valid"]
+    V2 --> V3["EX/MEM valid"]
+    V3 --> V4["MEM/WB valid"]
+```
+
+A real design must coordinate valid bits with stall and flush controls. For example, a stall may hold a pipeline register, while a flush may clear the valid bit of a younger instruction.
+
+## 4.13 Performance terms
+
+- **Latency:** Time taken by one instruction to complete.
+- **Throughput:** Number of instructions completed per unit time.
+- **CPI:** Average clock cycles per instruction.
+- **Ideal pipeline throughput:** After filling a simple five-stage pipeline, one instruction can ideally complete per cycle.
+- **Real performance:** Reduced by stalls, branch penalties, cache misses, and other implementation effects.
+
+## 4.14 Verification
 
 Useful signals to inspect in a processor simulation:
 
