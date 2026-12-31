@@ -41,7 +41,13 @@ Digital circuits use binary values: **0 (LOW)** and **1 (HIGH)**. A logic gate p
 | XOR | `Y = A ⊕ B` | 1 when inputs are different |
 | XNOR | `Y = (A ⊕ B)̅` | 1 when inputs are equal |
 
-#### Logic-gate overview
+
+<details open>
+<summary><strong>Logic gate circuit diagram and simulation waveform</strong></summary>
+
+![Logic gate circuit diagram and waveform — replace this placeholder with your combined screenshot](ADD_LOGIC_GATE_DIAGRAM_AND_WAVEFORM_IMAGE_URL)
+
+</details>
 
 ```mermaid
 flowchart LR
@@ -162,7 +168,13 @@ module tb_logic_gates;
 endmodule
 ```
 
-#### Simulation checklist
+
+<details open>
+<summary><strong>Logic-gate simulation output</strong></summary>
+
+![Logic gate simulation output — replace with your simulation screenshot](ADD_LOGIC_GATE_SIMULATION_IMAGE_URL)
+
+</details>
 
 - Confirm the design and testbench compile without errors.
 - Apply all four input pairs.
@@ -203,6 +215,13 @@ A Half Adder adds two one-bit inputs, A and B, and produces Sum and Carry.
 
 - Sum: `S = A ⊕ B`
 - Carry: `C = A · B`
+
+<details open>
+<summary><strong>Half Adder circuit diagram and waveform</strong></summary>
+
+![Half Adder diagram and waveform — replace with one combined screenshot if available](ADD_HALF_ADDER_DIAGRAM_AND_WAVEFORM_IMAGE_URL)
+
+</details>
 
 **Block diagram**
 
@@ -245,6 +264,13 @@ A Full Adder adds A, B, and an incoming carry (Cin). It produces Sum and carry-o
 
 - `Sum = A ⊕ B ⊕ Cin`
 - `Cout = AB + ACin + BCin`
+
+<details open>
+<summary><strong>Full Adder circuit diagram and waveform</strong></summary>
+
+![Full Adder diagram and waveform — replace with one combined screenshot if available](ADD_FULL_ADDER_DIAGRAM_AND_WAVEFORM_IMAGE_URL)
+
+</details>
 
 **Block diagram**
 
@@ -325,6 +351,13 @@ module mux2to1(
 endmodule
 ```
 
+<details open>
+<summary><strong>MUX circuit diagram and simulation waveform</strong></summary>
+
+![MUX diagram and waveform — replace with one combined screenshot if available](ADD_MUX_DIAGRAM_AND_WAVEFORM_IMAGE_URL)
+
+</details>
+
 #### 4-to-1 MUX
 
 A 4-to-1 MUX has four data inputs and two select lines.
@@ -373,6 +406,13 @@ flowchart TD
 
 A hardware design can use two multipliers and an adder to calculate a²+b². A square-root unit or algorithm is needed to calculate c. Select bit widths carefully to avoid overflow and truncation.
 
+<details open>
+<summary><strong>FPGA multiplier design and simulation waveform</strong></summary>
+
+![FPGA multiplier diagram and waveform — replace with one combined screenshot if available](ADD_MULTIPLIER_DIAGRAM_AND_WAVEFORM_IMAGE_URL)
+
+</details>
+
 ## 2.6 FPGA multiplication
 
 An FPGA (Field-Programmable Gate Array) contains configurable logic, routing resources, and often dedicated DSP blocks for arithmetic. A synthesis tool may map multiplication to DSP blocks or general logic, depending on the device and design.
@@ -404,6 +444,13 @@ endmodule
 The product is 8 bits wide because the maximum unsigned 4-bit product is 15 × 15 = 225.
 
 **Design points:** choose correct operand widths, decide signed or unsigned operation, check overflow, and inspect FPGA synthesis/resource reports when available.
+
+<details open>
+<summary><strong>Ripple-carry adder circuit diagram and waveform</strong></summary>
+
+![Ripple-carry adder diagram and waveform — replace with one combined screenshot if available](ADD_RIPPLE_CARRY_ADDER_IMAGE_URL)
+
+</details>
 
 ## 2.7 Ripple-carry adder
 
@@ -531,6 +578,13 @@ Between active edges, Q retains its previous value.
 - Synchronous reset takes effect at the active clock edge.
 - Asynchronous reset can take effect independently of the clock.
 
+<details open>
+<summary><strong>Fibonacci generator block diagram and waveform</strong></summary>
+
+![Fibonacci generator diagram and waveform — replace with one combined screenshot if available](ADD_FIBONACCI_DIAGRAM_AND_WAVEFORM_IMAGE_URL)
+
+</details>
+
 ## 3.4 Fibonacci sequence generator
 
 The Fibonacci sequence is defined by:
@@ -594,6 +648,13 @@ Nonblocking assignments (`<=`) use the old register values at the clock edge. Th
 | 8 | 13 |
 
 The first displayed term depends on when the testbench samples the output.
+
+<details open>
+<summary><strong>Validity register diagram and waveform</strong></summary>
+
+![Validity signal diagram and waveform — replace with one combined screenshot if available](ADD_VALIDITY_DIAGRAM_AND_WAVEFORM_IMAGE_URL)
+
+</details>
 
 ## 3.5 Validity signal
 
@@ -741,6 +802,13 @@ The ISA is the specification; a processor is a hardware implementation of that s
 | Immediate generator | Extracts and extends immediate values |
 | Pipeline registers | Hold intermediate data and control between stages |
 
+<details open>
+<summary><strong>RISC-V processor datapath diagram</strong></summary>
+
+![RISC-V datapath — replace with your processor block-diagram image](ADD_RISCV_DATAPATH_IMAGE_URL)
+
+</details>
+
 ### Simplified processor datapath
 
 ```mermaid
@@ -769,6 +837,13 @@ A common educational RISC pipeline has five stages:
 | EX | Execute | Perform ALU operation or calculate address |
 | MEM | Memory Access | Read or write data memory when needed |
 | WB | Write Back | Write result to destination register |
+
+<details open>
+<summary><strong>Five-stage pipeline diagram and timing waveform</strong></summary>
+
+![RISC-V five-stage pipeline and waveform — replace with one combined screenshot if available](ADD_RISCV_PIPELINE_DIAGRAM_AND_WAVEFORM_IMAGE_URL)
+
+</details>
 
 #### Five-stage pipeline diagram
 
@@ -958,6 +1033,13 @@ A real design must coordinate valid bits with stall and flush controls. For exam
 - **CPI:** Average clock cycles per instruction.
 - **Ideal pipeline throughput:** After filling a simple five-stage pipeline, one instruction can ideally complete per cycle.
 - **Real performance:** Reduced by stalls, branch penalties, cache misses, and other implementation effects.
+
+<details open>
+<summary><strong>RISC-V pipeline simulation waveform</strong></summary>
+
+![RISC-V pipeline simulation waveform — replace with your simulation screenshot](ADD_RISCV_PIPELINE_WAVEFORM_IMAGE_URL)
+
+</details>
 
 ## 4.14 Verification
 
