@@ -197,7 +197,7 @@ endmodule
 
 ## Part B — Combinational Circuit Design
 
-## 2.1 Introduction
+### 2.1 Introduction
 
 A combinational circuit produces outputs based only on its **present inputs**. It does not store previous values and does not require a clock for state retention.
 
@@ -207,7 +207,7 @@ flowchart LR
     C --> O["Outputs"]
 ```
 
-## 2.2 Half Adder
+### 2.2 Half Adder
 
 A Half Adder adds two one-bit inputs, A and B, and produces Sum and Carry.
 
@@ -256,7 +256,7 @@ endmodule
 
 A Half Adder has no carry input, so it cannot add a carry from a previous stage.
 
-## 2.3 Full Adder
+### 2.3 Full Adder
 
 A Full Adder adds A, B, and an incoming carry (Cin). It produces Sum and carry-out (Cout).
 
@@ -319,7 +319,7 @@ endmodule
 
 Multiple Full Adders can be connected to form a **ripple-carry adder**. The carry-out of one stage becomes the carry-in of the next stage.
 
-## 2.4 Multiplexer (MUX)
+### 2.4 Multiplexer (MUX)
 
 A multiplexer selects one data input and transfers it to a single output. Select lines determine which input is chosen.
 
@@ -379,7 +379,7 @@ module mux4to1(
 endmodule
 ```
 
-## 2.5 Pythagorean theorem — arithmetic design exercise
+### 2.5 Pythagorean theorem — arithmetic design exercise
 
 For a right-angled triangle:
 
@@ -413,7 +413,7 @@ A hardware design can use two multipliers and an adder to calculate a²+b². A s
 
 </details>
 
-## 2.6 FPGA multiplication
+### 2.6 FPGA multiplication
 
 An FPGA (Field-Programmable Gate Array) contains configurable logic, routing resources, and often dedicated DSP blocks for arithmetic. A synthesis tool may map multiplication to DSP blocks or general logic, depending on the device and design.
 
@@ -452,7 +452,7 @@ The product is 8 bits wide because the maximum unsigned 4-bit product is 15 × 1
 
 </details>
 
-## 2.7 Ripple-carry adder
+### 2.7 Ripple-carry adder
 
 A multi-bit ripple-carry adder connects Full Adders in series. Each stage adds one pair of bits and the carry from the previous stage.
 
@@ -472,7 +472,7 @@ flowchart LR
 
 The carry must propagate from the least significant stage towards the most significant stage. This makes the circuit simple, but the delay increases as the number of bits increases.
 
-## 2.8 Testbench example — adders
+### 2.8 Testbench example — adders
 
 ```verilog
 `timescale 1ns/1ps
@@ -498,7 +498,7 @@ endmodule
 
 The Half Adder outputs are independent of Cin, so each A/B pair appears twice in this combined test.
 
-## 2.9 Testbench example — MUX and multiplier
+### 2.9 Testbench example — MUX and multiplier
 
 ```verilog
 `timescale 1ns/1ps
@@ -529,7 +529,7 @@ endmodule
 
 **Important:** These testbenches are examples. Adjust module names and port names to match the actual design files in your project.
 
-## 2.10 Verification
+### 2.10 Verification
 
 1. Test all four Half Adder input combinations.
 2. Test all eight Full Adder combinations.
@@ -543,7 +543,7 @@ endmodule
 
 ## Part C — Sequential Circuit Design
 
-## 3.1 Introduction
+### 3.1 Introduction
 
 A sequential circuit depends on present inputs and previously stored state. It uses storage elements such as flip-flops or registers. A clock commonly controls when the stored state changes.
 
@@ -556,7 +556,7 @@ flowchart TD
     R --> L
 ```
 
-## 3.2 Combinational vs Sequential circuits
+### 3.2 Combinational vs Sequential circuits
 
 | Feature | Combinational | Sequential |
 |---|---|---|
@@ -565,7 +565,7 @@ flowchart TD
 | Clock | Not needed for state storage | Commonly used |
 | Examples | Adder, MUX | Counter, register |
 
-## 3.3 Clock and D flip-flop
+### 3.3 Clock and D flip-flop
 
 A clock is a periodic signal used to coordinate state changes. A positive-edge-triggered D flip-flop captures D on the rising edge of the clock.
 
@@ -585,7 +585,7 @@ Between active edges, Q retains its previous value.
 
 </details>
 
-## 3.4 Fibonacci sequence generator
+### 3.4 Fibonacci sequence generator
 
 The Fibonacci sequence is defined by:
 
@@ -656,7 +656,7 @@ The first displayed term depends on when the testbench samples the output.
 
 </details>
 
-## 3.5 Validity signal
+### 3.5 Validity signal
 
 A valid signal indicates whether the associated data is meaningful.
 
@@ -690,7 +690,7 @@ This circuit registers the input validity indication on the rising clock edge.
 
 In a ready/valid interface, a transfer normally occurs when both ready and valid are asserted.
 
-## 3.6 Timing and state diagrams
+### 3.6 Timing and state diagrams
 
 A sequential circuit must be understood over time. The following is a conceptual positive-edge-triggered D flip-flop timing relationship.
 
@@ -716,7 +716,7 @@ For old register values A and B, the next state is:
 
 Both right-hand sides use the old values when nonblocking assignments are used in a clocked Verilog block.
 
-## 3.7 Testbench example — Fibonacci and validity
+### 3.7 Testbench example — Fibonacci and validity
 
 ```verilog
 `timescale 1ns/1ps
@@ -762,7 +762,7 @@ endmodule
 - Confirm valid_out changes only on the active clock edge in this synchronous example.
 - Check the sequence values in decimal and binary.
 
-## 3.8 Verification
+### 3.8 Verification
 
 1. Generate a clock in the testbench.
 2. Apply reset and confirm the registers start from known values.
@@ -777,7 +777,7 @@ endmodule
 
 ## Part D — RISC-V Architecture and Pipelining
 
-## 4.1 Introduction to RISC-V
+### 4.1 Introduction to RISC-V
 
 RISC-V is an open Instruction Set Architecture (ISA). An ISA defines the instructions, registers, data types, and rules visible to software.
 
@@ -789,7 +789,7 @@ RISC-V follows a **load-store architecture**:
 
 The ISA is the specification; a processor is a hardware implementation of that specification.
 
-## 4.2 Major processor components
+### 4.2 Major processor components
 
 | Component | Function |
 |---|---|
@@ -826,7 +826,7 @@ flowchart TD
     NPC --> PC
 ```
 
-## 4.3 Five-stage pipeline
+### 4.3 Five-stage pipeline
 
 A common educational RISC pipeline has five stages:
 
@@ -861,7 +861,7 @@ flowchart LR
 
 Pipeline registers hold the data and control information needed by the next stage.
 
-## 4.4 Instruction timing
+### 4.4 Instruction timing
 
 In an ideal pipeline, different instructions occupy different stages during the same clock cycle.
 
@@ -877,7 +877,7 @@ For n instructions in an ideal k-stage pipeline:
 
 This assumes no stalls, flushes, or memory delays. Pipelining improves **throughput**; it does not necessarily reduce the latency of an individual instruction.
 
-## 4.5 Pipeline hazards
+### 4.5 Pipeline hazards
 
 A hazard is a condition that prevents an instruction from proceeding in the intended pipeline flow.
 
@@ -918,7 +918,7 @@ A structural hazard occurs when two operations need the same hardware resource a
 | Control | Branch/jump changes instruction flow | Prediction, stall, flush |
 | Structural | Hardware resource conflict | Duplicate resource or stall |
 
-## 4.6 Forwarding
+### 4.6 Forwarding
 
 Forwarding (bypassing) sends a result from a later pipeline stage directly to an earlier stage that needs it. This can avoid waiting for register write-back.
 
@@ -932,7 +932,7 @@ flowchart LR
 
 Forwarding control compares source-register numbers with destination-register numbers of older instructions and selects the newest available matching result. RISC-V register x0 is hardwired to zero and is not a normal writable destination.
 
-## 4.7 Stall, bubble, and flush
+### 4.7 Stall, bubble, and flush
 
 - **Stall:** Holds one or more pipeline stages while an instruction waits.
 - **Bubble:** An empty or no-operation slot inserted into the pipeline.
@@ -940,7 +940,7 @@ Forwarding control compares source-register numbers with destination-register nu
 
 A stall delays an instruction so it can continue later. A flush cancels an instruction. They serve different purposes.
 
-## 4.8 Instruction example
+### 4.8 Instruction example
 
 ```asm
 addi x1, x0, 5
@@ -956,7 +956,7 @@ sub  x4, x3, x1
 
 The third instruction depends on the first two, and the fourth depends on the third. The pipeline must use the correct operand values through forwarding, stalls, or both.
 
-## 4.9 RISC-V register and instruction basics
+### 4.9 RISC-V register and instruction basics
 
 The base integer RISC-V register file contains 32 integer registers, named x0 through x31. Register x0 always reads as zero. The remaining registers are general-purpose; software conventions assign common roles such as return address, stack pointer, and argument registers.
 
@@ -992,7 +992,7 @@ flowchart TD
     I --> J["J-type: jump"]
 ```
 
-## 4.10 Pipeline stage responsibilities
+### 4.10 Pipeline stage responsibilities
 
 | Stage | Typical work | Important values |
 |---|---|---|
@@ -1004,7 +1004,7 @@ flowchart TD
 
 Not every instruction uses every stage in the same way. For example, an arithmetic instruction does not need a data-memory read, while a store does not write a result back to the register file.
 
-## 4.11 Read-after-write dependency example
+### 4.11 Read-after-write dependency example
 
 ```asm
 lw   x5, 0(x1)
@@ -1013,7 +1013,7 @@ add  x6, x5, x2
 
 The ADD needs the value loaded into x5 by the previous instruction. In a basic five-stage pipeline, the load data may not be available early enough for the immediately following ADD's EX stage. A load-use stall is therefore commonly needed, followed by forwarding or register-file use when the data becomes available. Exact timing depends on the processor implementation.
 
-## 4.12 Pipeline control and valid bits
+### 4.12 Pipeline control and valid bits
 
 Pipeline registers may carry a valid bit alongside instruction data and control signals. When a stage contains a bubble or a flushed instruction, its valid bit is cleared so that the instruction does not cause architectural side effects.
 
@@ -1026,7 +1026,7 @@ flowchart LR
 
 A real design must coordinate valid bits with stall and flush controls. For example, a stall may hold a pipeline register, while a flush may clear the valid bit of a younger instruction.
 
-## 4.13 Performance terms
+### 4.13 Performance terms
 
 - **Latency:** Time taken by one instruction to complete.
 - **Throughput:** Number of instructions completed per unit time.
@@ -1041,7 +1041,7 @@ A real design must coordinate valid bits with stall and flush controls. For exam
 
 </details>
 
-## 4.14 Verification
+### 4.14 Verification
 
 Useful signals to inspect in a processor simulation:
 
@@ -1058,8 +1058,6 @@ Useful signals to inspect in a processor simulation:
 Check that instructions advance through the five stages, register writes are correct, dependencies receive the correct data, and branch handling redirects or flushes the pipeline as intended.
 
 **Conclusion:** RISC-V defines an open ISA, while pipelining is one possible processor implementation. The five-stage pipeline overlaps instruction execution to improve throughput. Data, control, and structural hazards must be handled to preserve correct execution.
-
----
 
 ---
 
