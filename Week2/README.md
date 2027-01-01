@@ -317,11 +317,13 @@ A Half Adder adds two one-bit inputs, A and B, and produces Sum and Carry.
 
 **Half Adder circuit diagram**
 
-![Half Adder circuit diagram — replace with the actual circuit screenshot](ADD_HALF_ADDER_CIRCUIT_DIAGRAM_IMAGE_URL)
+<img width="1600" height="1000" alt="WhatsApp Image 2026-12-30 at 7 19 01 PM" src="https://github.com/user-attachments/assets/b482de93-abb3-4c73-b350-41264cb5ee15" />
+
 
 **Makerchip waveform / simulation**
 
-![Half Adder waveform — replace with the actual simulation waveform screenshot](ADD_HALF_ADDER_WAVEFORM_IMAGE_URL)
+<img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/b40f8ddf-5b5b-4d1d-b788-c7caf950188c" />
+
 
 **Block diagram**
 
@@ -367,11 +369,13 @@ A Full Adder adds A, B, and an incoming carry (Cin). It produces Sum and carry-o
 
 **Full Adder circuit diagram**
 
-![Full Adder circuit diagram — replace with the actual circuit screenshot](ADD_FULL_ADDER_CIRCUIT_DIAGRAM_IMAGE_URL)
+<img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/63cb2a56-1bb8-47c8-b779-0d822e499263" />
+
 
 **Makerchip waveform / simulation**
 
-![Full Adder waveform — replace with the actual simulation waveform screenshot](ADD_FULL_ADDER_WAVEFORM_IMAGE_URL)
+<img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/a5579b71-36c6-43f7-81a8-1962653f653c" />
+
 
 **Block diagram**
 
@@ -454,11 +458,12 @@ endmodule
 
 **MUX circuit diagram**
 
-![MUX circuit diagram — replace with the actual MUX circuit screenshot](ADD_MUX_CIRCUIT_DIAGRAM_IMAGE_URL)
+<img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/3537410a-964a-4c44-96f3-26e2c9a2a602" />
 
 **Makerchip waveform / simulation**
 
-![MUX waveform — replace with the actual simulation waveform screenshot](ADD_MUX_WAVEFORM_IMAGE_URL)
+<img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/2fb8ba51-e90f-41bc-a712-76e3f5367061" />
+
 
 #### 4-to-1 MUX
 
@@ -510,11 +515,11 @@ A hardware design can use two multipliers and an adder to calculate a²+b². A s
 
 **FPGA multiplier circuit / design diagram**
 
-![FPGA multiplier design diagram — replace with the actual design screenshot](ADD_MULTIPLIER_CIRCUIT_DIAGRAM_IMAGE_URL)
+<img width="950" height="596" alt="FPGAMultiplier_Diagram" src="https://github.com/user-attachments/assets/f5829a4c-e68b-4e7e-8ff7-1f01d1e5f097" />
 
 **Makerchip waveform / simulation**
 
-![FPGA multiplier waveform — replace with the actual simulation waveform screenshot](ADD_MULTIPLIER_WAVEFORM_IMAGE_URL)
+<img width="957" height="556" alt="FPGAMultiplier" src="https://github.com/user-attachments/assets/c3a9e1be-fa4d-40c4-8296-1205b41cd4d4" />
 
 ### 2.6 FPGA multiplication
 
@@ -680,11 +685,15 @@ Between active edges, Q retains its previous value.
 
 **Fibonacci TL-Verilog code and circuit diagram (combined screenshot)**
 
-![Fibonacci source code and circuit diagram — replace with the combined experiment screenshot](ADD_FIBONACCI_CODE_AND_CIRCUIT_DIAGRAM_IMAGE_URL)
+
+<img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/50564b72-5ccf-4e12-9c2d-831f35e9fec1" />
+
 
 **Fibonacci Makerchip simulation waveform**
 
-![Fibonacci simulation waveform — replace with the actual waveform screenshot](ADD_FIBONACCI_WAVEFORM_IMAGE_URL)
+
+<img width="1917" height="322" alt="Fibbonacci" src="https://github.com/user-attachments/assets/6d9bd0ee-e98b-4ac6-ba5f-80e2ada46728" />
+
 
 ### 3.4 Fibonacci sequence generator
 
@@ -752,7 +761,9 @@ The first displayed term depends on when the testbench samples the output.
 
 **Validity experiment — code, circuit diagram and waveform (combined screenshot)**
 
-![Validity code, circuit diagram and simulation waveform — replace with the combined experiment screenshot](ADD_VALIDITY_CODE_DIAGRAM_AND_WAVEFORM_IMAGE_URL)
+
+<img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/a1f01408-757e-409c-ac8f-b141dc35ab52" />
+
 
 ### 3.5 Validity signal
 
@@ -938,7 +949,9 @@ A common educational RISC pipeline has five stages:
 
 **RISC-V pipeline experiment — code, pipeline diagram and waveform (combined screenshot)**
 
-![RISC-V pipeline code, diagram and waveform — replace with the combined experiment screenshot](ADD_RISCV_PIPELINE_CODE_DIAGRAM_AND_WAVEFORM_IMAGE_URL)
+
+<img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/ffbc878d-77ae-4b01-855e-28ff14fae765" />
+
 
 #### Five-stage pipeline diagram
 
@@ -1131,7 +1144,9 @@ A real design must coordinate valid bits with stall and flush controls. For exam
 
 **Additional RISC-V pipeline simulation waveform**
 
-![RISC-V pipeline simulation waveform — replace with the actual waveform screenshot](ADD_RISCV_PIPELINE_WAVEFORM_IMAGE_URL)
+
+<img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/a7b35266-31a4-4f44-8922-3336b3373340" />
+
 
 ### 4.14 Verification
 
