@@ -163,11 +163,48 @@ The implementation must address the following design requirements:
 
 ### 4.3 Complete TL-Verilog source code
 
-**[Insert the complete, tested TL-Verilog source code here, or upload the source file and provide its repository link.]**
+<img width="1600" height="1000" alt="WhatsApp Image 2027-01-01 at 10 30 14 PM" src="https://github.com/user-attachments/assets/6be14169-e38f-4eac-bb1c-873fec0ab727" />
 
-```text
-[Paste TL-Verilog source code]
-```
+\m5_TLV_version 1d: tl-x.org
+\m5
+
+\SV
+   m5_makerchip_module
+
+\TLV
+   |calc
+      @0
+         // Student ID: 24153
+         // A = 24, B = 1, C = 53, D = 15
+         // Operation: Y = (A - B) * C
+         // Pipeline: 3 stages
+
+         // Input values
+         $A[7:0] = 8'd24;
+         $B[7:0] = 8'd1;
+         $C[7:0] = 8'd53;
+         $D[7:0] = 8'd15;
+
+         // Input validity
+         $valid_in = 1'b1;
+
+      @1
+         // Stage 2: Subtraction
+         $diff[7:0] = $A - $B;
+         $valid_1 = $valid_in;
+
+      @2
+         // Stage 3: Multiplication
+         $Y[15:0] = {8'b0, $diff[7:0]} * {8'b0, $C[7:0]};
+         $valid_out = $valid_1;
+
+   // Simulation status
+   *passed = *cyc_cnt > 40;
+   *failed = 1'b0;
+
+\SV
+endmodule
+
 
 ### 4.4 Design screenshot
 
@@ -227,11 +264,13 @@ The design is simulated in Makerchip to examine its arithmetic behaviour, pipeli
 
 ### 6.1 Makerchip DIAGRAM view
 
-**[Insert the actual Makerchip DIAGRAM screenshot here.]**
+<img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/be94499f-d7b5-437f-806d-db530e0c1a41" />
+
 
 ### 6.2 Simulation waveform
 
-**[Insert the actual Makerchip WAVEFORM screenshot here. Ensure the relevant input, intermediate, output and valid signals are visible.]**
+<img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/739781b9-9787-41c9-a997-ef43a71c5e57" />
+
 
 *Only the DIAGRAM and WAVEFORM views are included in this report. A separate VIZ screenshot is not required.*
 
