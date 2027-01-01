@@ -19,7 +19,7 @@ The completed design must produce the required arithmetic result while maintaini
 2. Derive the four arithmetic operands (A, B, C and D).
 3. Identify the assigned arithmetic expression.
 4. Determine the required pipeline depth.
-5. implement the specified input-valid control.
+5. Implement the specified input-valid control.
 6. Partition the arithmetic computation across the pipeline stages.
 7. Implement and simulate the design in Makerchip.
 8. Compare the simulated result with the manually calculated result and analyse the waveform.
@@ -32,10 +32,10 @@ The completed design must produce the required arithmetic result while maintaini
 
 | Design parameter | Assigned value |
 |---|---|
-| Student ID | **[Enter five-digit Student ID]** |
-| First digit (d₁) | [Value] |
-| Second-last digit (d₄) | [Value] |
-| Last digit (d₅) | [Value] |
+| Student ID | **24153** |
+| First digit (d₁) | 2 |
+| Second-last digit (d₄) | 5 |
+| Last digit (d₅) | 3 |
 
 ### 2.2 Derivation of arithmetic operands
 
@@ -43,17 +43,17 @@ Represent the five-digit Student ID as **d₁d₂d₃d₄d₅**. The operands ar
 
 | Operand | Derivation rule | Derived value |
 |:--:|---|:--:|
-| **A** | First two digits: 10d₁ + d₂ | [A] |
-| **B** | Middle digit: d₃ | [B] |
-| **C** | Last two digits: 10d₄ + d₅ | [C] |
-| **D** | Sum of all five digits: d₁ + d₂ + d₃ + d₄ + d₅ | [D] |
+| **A** | 10 × 2 + 4 | **24** |
+| **B** | Middle digit: 1 | **1** |
+| **C** | 10 × 5 + 3 | **53** |
+| **D** | 2 + 4 + 1 + 5 + 3 | **15** |
 
 **Substitution:**
 
-- A = 10([d₁]) + [d₂] = **[A]**
-- B = [d₃] = **[B]**
-- C = 10([d₄]) + [d₅] = **[C]**
-- D = [d₁] + [d₂] + [d₃] + [d₄] + [d₅] = **[D]**
+- A = 10 × 2 + 4 = **24**
+- B = 1 = **1**
+- C = 10 × 5 + 3 = **53**
+- D = 2 + 4 + 1 + 5 + 3 = **15**
 
 ### 2.3 Selection of the arithmetic operation
 
@@ -67,7 +67,7 @@ The **last digit (d₅)** selects the arithmetic expression. The assigned expres
 | 6 or 7 | Y = (A × B) + C |
 | 8 or 9 | Y = (A + B + C) × D |
 
-**Selected operation:** **[Enter the assigned expression]**
+**Selected operation:** **Y = (A − B) × C**
 
 ### 2.4 Selection of pipeline depth
 
@@ -79,7 +79,7 @@ The **second-last digit (d₄)** determines the required number of pipeline stag
 | 3, 4 or 5 | 3 stages |
 | 6, 7, 8 or 9 | 4 stages |
 
-**Selected pipeline depth:** **[2 / 3 / 4] stages**
+**Selected pipeline depth:** **3 stages**
 
 The arithmetic computation must be distributed across the selected number of stages. Intermediate results are carried forward through the pipeline so that the design can process transactions in a staged manner.
 
@@ -93,7 +93,7 @@ The **first digit (d₁)** determines when new input data is accepted.
 | 3, 4 or 5 | Accept input data on alternate cycles: 1, 0, 1, 0, ... |
 | 6, 7, 8 or 9 | Accept input data only when `enable = 1`. |
 
-**Selected valid-control method:** **[Enter the assigned condition]**
+**Selected valid-control method:** **Accept input data every clock cycle** (continuous input acceptance).
 
 The input-valid condition identifies cycles in which a new transaction is accepted. Its valid information must travel through the pipeline with that transaction. Therefore, the output-valid signal must identify the exact cycle in which the corresponding output data is available.
 
@@ -121,10 +121,9 @@ Complete this table according to the actual TL-Verilog implementation. The stage
 
 | Pipeline stage | Arithmetic operation / responsibility | Result forwarded |
 |---|---|---|
-| Stage 1 | [Describe the first operation] | [Intermediate signal] |
-| Stage 2 | [Describe the second operation] | [Intermediate signal / final result] |
-| Stage 3 | [Complete if the design uses 3 or 4 stages] | [Intermediate signal / final result] |
-| Stage 4 | [Complete only if the design uses 4 stages] | [Final result] |
+| Stage 1 | [Describe the first stage of your implemented design] | [Intermediate signal] |
+| Stage 2 | [Describe the second stage of your implemented design] | [Intermediate signal] |
+| Stage 3 | [Describe the final stage of your implemented design] | [Final result] |
 
 *Retain only the stages used in the assigned design. Do not add or remove stages from the required pipeline depth.*
 
@@ -145,8 +144,8 @@ The diagram should show the input operands, the arithmetic operation performed i
 | Design language | Transaction-Level Verilog (TL-Verilog) |
 | Development and simulation platform | Makerchip |
 | Design type | Student-ID-based pipelined arithmetic circuit |
-| Pipeline depth | [2 / 3 / 4] stages |
-| Input control | [Assigned valid-control method] |
+| Pipeline depth | **3 stages** |
+| Input control | **Accept input every cycle** |
 
 ### 4.2 Implementation explanation
 
@@ -184,36 +183,38 @@ Before checking the simulation, calculate the expected output using the derived 
 
 | Operand / parameter | Value |
 |---|---:|
-| A | [A] |
-| B | [B] |
-| C | [C] |
-| D | [D] |
-| Selected expression | [Assigned expression] |
+| A | **24** |
+| B | **1** |
+| C | **53** |
+| D | **15** |
+| Selected expression | **Y = (A − B) × C** |
 
 ### 5.2 Step-by-step calculation
 
 **Assigned expression:**
 
 ```text
-[Write the selected arithmetic expression]
+Y = (A − B) × C
 ```
 
 **Substitution of operands:**
 
 ```text
-[Replace A, B, C and D with their derived values]
+Y = (24 − 1) × 53
 ```
 
 **Intermediate calculation:**
 
 ```text
-[Show each arithmetic step in the correct order]
+Y = 23 × 53
+Y = 23 × (50 + 3)
+Y = 1150 + 69
 ```
 
 **Expected final result:**
 
 ```text
-Y = [Calculated result]
+Y = **1219**
 ```
 
 The final value obtained manually is the reference value for checking the output of the Makerchip simulation.
@@ -264,13 +265,12 @@ A cycle-by-cycle explanation demonstrates how an accepted transaction moves thro
 
 The following is a reporting template. Update it to match the selected pipeline depth and the actual valid-control pattern.
 
-| Clock cycle | Input acceptance | Stage 1 | Stage 2 | Stage 3 | Stage 4 | Output valid |
-|---|---|---|---|---|---|---|
-| Cycle 1 | [Input / valid] | [Value or operation] | — | — | — | [0/1] |
-| Cycle 2 | [Input / valid] | [Value or operation] | [Value or operation] | — | — | [0/1] |
-| Cycle 3 | [Input / valid] | [Value or operation] | [Value or operation] | [Value or operation] | — | [0/1] |
-| Cycle 4 | [Input / valid] | [Value or operation] | [Value or operation] | [Value or operation] | [Value or operation] | [0/1] |
-| Cycle 5 | [Input / valid] | [Value or operation] | [Value or operation] | [Value or operation] | [Value or operation] | [0/1] |
+| Clock cycle | Input acceptance | Stage 1 | Stage 2 | Stage 3 | Output valid |
+|---|---|---|---|---|---|
+| Cycle 1 | [Record input / valid] | [Observed value] | — | — | [0/1] |
+| Cycle 2 | [Record input / valid] | [Observed value] | [Observed value] | — | [0/1] |
+| Cycle 3 | [Record input / valid] | [Observed value] | [Observed value] | [Observed value] | [0/1] |
+| Cycle 4 onward | [Record input / valid] | [Observed value] | [Observed value] | [Observed value] | [0/1] |
 
 *Remove unused stage columns and extend the table if more cycles are needed to explain the waveform. The entries must reflect the actual simulation, not assumed values.*
 
