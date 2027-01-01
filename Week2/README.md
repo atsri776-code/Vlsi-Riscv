@@ -678,12 +678,13 @@ Between active edges, Q retains its previous value.
 - Synchronous reset takes effect at the active clock edge.
 - Asynchronous reset can take effect independently of the clock.
 
-<details open>
-<summary><strong>Fibonacci generator block diagram and waveform</strong></summary>
+**Fibonacci TL-Verilog code and circuit diagram (combined screenshot)**
 
-![Fibonacci generator diagram and waveform — replace with one combined screenshot if available](ADD_FIBONACCI_DIAGRAM_AND_WAVEFORM_IMAGE_URL)
+![Fibonacci source code and circuit diagram — replace with the combined experiment screenshot](ADD_FIBONACCI_CODE_AND_CIRCUIT_DIAGRAM_IMAGE_URL)
 
-</details>
+**Fibonacci Makerchip simulation waveform**
+
+![Fibonacci simulation waveform — replace with the actual waveform screenshot](ADD_FIBONACCI_WAVEFORM_IMAGE_URL)
 
 ### 3.4 Fibonacci sequence generator
 
@@ -749,12 +750,9 @@ Nonblocking assignments (`<=`) use the old register values at the clock edge. Th
 
 The first displayed term depends on when the testbench samples the output.
 
-<details open>
-<summary><strong>Validity register diagram and waveform</strong></summary>
+**Validity experiment — code, circuit diagram and waveform (combined screenshot)**
 
-![Validity signal diagram and waveform — replace with one combined screenshot if available](ADD_VALIDITY_DIAGRAM_AND_WAVEFORM_IMAGE_URL)
-
-</details>
+![Validity code, circuit diagram and simulation waveform — replace with the combined experiment screenshot](ADD_VALIDITY_CODE_DIAGRAM_AND_WAVEFORM_IMAGE_URL)
 
 ### 3.5 Validity signal
 
@@ -938,12 +936,9 @@ A common educational RISC pipeline has five stages:
 | MEM | Memory Access | Read or write data memory when needed |
 | WB | Write Back | Write result to destination register |
 
-<details open>
-<summary><strong>Five-stage pipeline diagram and timing waveform</strong></summary>
+**RISC-V pipeline experiment — code, pipeline diagram and waveform (combined screenshot)**
 
-![RISC-V five-stage pipeline and waveform — replace with one combined screenshot if available](ADD_RISCV_PIPELINE_DIAGRAM_AND_WAVEFORM_IMAGE_URL)
-
-</details>
+![RISC-V pipeline code, diagram and waveform — replace with the combined experiment screenshot](ADD_RISCV_PIPELINE_CODE_DIAGRAM_AND_WAVEFORM_IMAGE_URL)
 
 #### Five-stage pipeline diagram
 
@@ -1134,12 +1129,9 @@ A real design must coordinate valid bits with stall and flush controls. For exam
 - **Ideal pipeline throughput:** After filling a simple five-stage pipeline, one instruction can ideally complete per cycle.
 - **Real performance:** Reduced by stalls, branch penalties, cache misses, and other implementation effects.
 
-<details open>
-<summary><strong>RISC-V pipeline simulation waveform</strong></summary>
+**Additional RISC-V pipeline simulation waveform**
 
-![RISC-V pipeline simulation waveform — replace with your simulation screenshot](ADD_RISCV_PIPELINE_WAVEFORM_IMAGE_URL)
-
-</details>
+![RISC-V pipeline simulation waveform — replace with the actual waveform screenshot](ADD_RISCV_PIPELINE_WAVEFORM_IMAGE_URL)
 
 ### 4.14 Verification
 
