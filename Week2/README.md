@@ -47,49 +47,55 @@ Digital circuits use binary values: **0 (LOW)** and **1 (HIGH)**. A logic gate p
 <details open>
 <summary><strong>AND gate circuit diagram</strong></summary>
 
-![AND gate circuit diagram — replace this placeholder with the AND gate circuit screenshot](ADD_AND_GATE_CIRCUIT_DIAGRAM_IMAGE_URL)
+<img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/9ab05983-cbce-4997-9e53-60d5da02c810" />
+
 
 </details>
 
 <details open>
 <summary><strong>OR gate circuit diagram</strong></summary>
 
-![OR gate circuit diagram — replace this placeholder with the OR gate circuit screenshot](ADD_OR_GATE_CIRCUIT_DIAGRAM_IMAGE_URL)
+<img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/f4a3e5f4-c188-4d25-a4da-ceee84010ac8" />
+
 
 </details>
 
 <details open>
 <summary><strong>NOT gate circuit diagram</strong></summary>
 
-![NOT gate circuit diagram — replace this placeholder with the NOT gate circuit screenshot](ADD_NOT_GATE_CIRCUIT_DIAGRAM_IMAGE_URL)
+<img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/14eaeb36-0fc6-4a9d-b374-b39f46504b0e" />
+
 
 </details>
 
 <details open>
 <summary><strong>NAND gate circuit diagram</strong></summary>
 
-![NAND gate circuit diagram — replace this placeholder with the NAND gate circuit screenshot](ADD_NAND_GATE_CIRCUIT_DIAGRAM_IMAGE_URL)
+<img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/7acc3449-d170-403e-bef0-5a23dd7092bf" />
+
 
 </details>
 
 <details open>
 <summary><strong>NOR gate circuit diagram</strong></summary>
 
-![NOR gate circuit diagram — replace this placeholder with the NOR gate circuit screenshot](ADD_NOR_GATE_CIRCUIT_DIAGRAM_IMAGE_URL)
+<img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/f83b9f38-a207-41ca-9075-714b58a47e18" />
+
 
 </details>
 
 <details open>
 <summary><strong>XOR gate circuit diagram</strong></summary>
 
-![XOR gate circuit diagram — replace this placeholder with the XOR gate circuit screenshot](ADD_XOR_GATE_CIRCUIT_DIAGRAM_IMAGE_URL)
+<img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/5c957180-98de-49f3-ae50-3be076b544b8" />
+
 
 </details>
 
 <details open>
 <summary><strong>XNOR gate circuit diagram</strong></summary>
 
-![XNOR gate circuit diagram — replace this placeholder with the XNOR gate circuit screenshot](ADD_XNOR_GATE_CIRCUIT_DIAGRAM_IMAGE_URL)
+<img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/2f3c7f1c-e260-4562-b174-8ee4ad896c06" />
 
 </details>
 
@@ -218,49 +224,54 @@ endmodule
 <details open>
 <summary><strong>AND gate simulation waveform</strong></summary>
 
-![AND gate simulation waveform — replace with the AND gate waveform screenshot](ADD_AND_GATE_WAVEFORM_IMAGE_URL)
+<img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/f2c9b2dc-7cb2-4d02-a0af-19778242478b" />
+
 
 </details>
 
 <details open>
 <summary><strong>OR gate simulation waveform</strong></summary>
 
-![OR gate simulation waveform — replace with the OR gate waveform screenshot](ADD_OR_GATE_WAVEFORM_IMAGE_URL)
+<img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/cb7136d4-daee-4f7f-90d7-8ac2403ad9d1" />
+
 
 </details>
 
 <details open>
 <summary><strong>NOT gate simulation waveform</strong></summary>
 
-![NOT gate simulation waveform — replace with the NOT gate waveform screenshot](ADD_NOT_GATE_WAVEFORM_IMAGE_URL)
+<img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/c58b1b0f-8413-4361-9970-08a8113fe5b4" />
 
 </details>
 
 <details open>
 <summary><strong>NAND gate simulation waveform</strong></summary>
 
-![NAND gate simulation waveform — replace with the NAND gate waveform screenshot](ADD_NAND_GATE_WAVEFORM_IMAGE_URL)
+<img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/735924ab-5963-4334-a9bc-ea1ef2b45cbb" />
+
 
 </details>
 
 <details open>
 <summary><strong>NOR gate simulation waveform</strong></summary>
 
-![NOR gate simulation waveform — replace with the NOR gate waveform screenshot](ADD_NOR_GATE_WAVEFORM_IMAGE_URL)
+<img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/55228f91-678b-4dea-9b03-7d3b5ffa8888" />
+
 
 </details>
 
 <details open>
 <summary><strong>XOR gate simulation waveform</strong></summary>
 
-![XOR gate simulation waveform — replace with the XOR gate waveform screenshot](ADD_XOR_GATE_WAVEFORM_IMAGE_URL)
+
 
 </details>
+<img width="1600" height="940" alt="image" src="https://github.com/user-attachments/assets/52bef94a-d076-452e-b0eb-107f4ea34a26" />
 
 <details open>
 <summary><strong>XNOR gate simulation waveform</strong></summary>
 
-![XNOR gate simulation waveform — replace with the XNOR gate waveform screenshot](ADD_XNOR_GATE_WAVEFORM_IMAGE_URL)
+<img width="1600" height="940" alt="image" src="https://github.com/user-attachments/assets/6b2f7e01-9672-4efe-8b04-718b329aee30" />
 
 </details>
 
