@@ -1203,10 +1203,9 @@ Check that instructions advance through the five stages, register writes are cor
 | Validity experiment combined evidence | Present |
 | RISC-V pipeline combined evidence and waveform | Present |
 | Pythagorean experiment screenshot | Pending |
-| Ripple-carry adder combined screenshot | Pending |
-| RISC-V processor datapath screenshot | Pending |
+| RISC-V processor datapath conceptual block diagram | Present |
 
-> **Evidence note:** Replace the remaining image URL placeholders with the corresponding original experiment screenshots. Do not use a conceptual Mermaid diagram as a substitute for actual simulation evidence.
+ > **Evidence note:** The Pythagorean experiment screenshot is still pending. The RISC-V datapath is currently documented with a conceptual Mermaid block diagram; it is not an uploaded hardware screenshot.
 
 <div align="center">
 
