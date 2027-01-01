@@ -171,7 +171,7 @@ The implementation must address the following design requirements:
 
 ### 4.4 Design screenshot
 
-**[Insert a screenshot of the completed TL-Verilog design in Makerchip here.]**
+**[Insert the Makerchip DIAGRAM screenshot here to show the three-stage pipeline architecture.]**
 
 ---
 
@@ -225,13 +225,15 @@ The final value obtained manually is the reference value for checking the output
 
 The design is simulated in Makerchip to examine its arithmetic behaviour, pipeline progression and valid-signal timing. Insert the actual screenshots captured from the completed simulation in the spaces below.
 
-### 6.1 Makerchip simulation view
+### 6.1 Makerchip DIAGRAM view
 
-**[Insert the actual Makerchip simulation / design screenshot here.]**
+**[Insert the actual Makerchip DIAGRAM screenshot here.]**
 
 ### 6.2 Simulation waveform
 
-**[Insert the actual waveform screenshot here. Ensure the relevant input, intermediate, output and valid signals are visible.]**
+**[Insert the actual Makerchip WAVEFORM screenshot here. Ensure the relevant input, intermediate, output and valid signals are visible.]**
+
+*Only the DIAGRAM and WAVEFORM views are included in this report. A separate VIZ screenshot is not required.*
 
 ### 6.3 Interpretation of the waveform
 
