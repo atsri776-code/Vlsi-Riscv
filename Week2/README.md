@@ -42,10 +42,54 @@ Digital circuits use binary values: **0 (LOW)** and **1 (HIGH)**. A logic gate p
 | XNOR | `Y = (A ⊕ B)̅` | 1 when inputs are equal |
 
 
-<details open>
-<summary><strong>Logic gate circuit diagram</strong></summary>
+#### Individual logic-gate circuit diagram placeholders
 
-![Logic gate circuit diagram — replace this placeholder with your logic gate circuit screenshot](ADD_LOGIC_GATE_CIRCUIT_DIAGRAM_IMAGE_URL)
+<details open>
+<summary><strong>AND gate circuit diagram</strong></summary>
+
+![AND gate circuit diagram — replace this placeholder with the AND gate circuit screenshot](ADD_AND_GATE_CIRCUIT_DIAGRAM_IMAGE_URL)
+
+</details>
+
+<details open>
+<summary><strong>OR gate circuit diagram</strong></summary>
+
+![OR gate circuit diagram — replace this placeholder with the OR gate circuit screenshot](ADD_OR_GATE_CIRCUIT_DIAGRAM_IMAGE_URL)
+
+</details>
+
+<details open>
+<summary><strong>NOT gate circuit diagram</strong></summary>
+
+![NOT gate circuit diagram — replace this placeholder with the NOT gate circuit screenshot](ADD_NOT_GATE_CIRCUIT_DIAGRAM_IMAGE_URL)
+
+</details>
+
+<details open>
+<summary><strong>NAND gate circuit diagram</strong></summary>
+
+![NAND gate circuit diagram — replace this placeholder with the NAND gate circuit screenshot](ADD_NAND_GATE_CIRCUIT_DIAGRAM_IMAGE_URL)
+
+</details>
+
+<details open>
+<summary><strong>NOR gate circuit diagram</strong></summary>
+
+![NOR gate circuit diagram — replace this placeholder with the NOR gate circuit screenshot](ADD_NOR_GATE_CIRCUIT_DIAGRAM_IMAGE_URL)
+
+</details>
+
+<details open>
+<summary><strong>XOR gate circuit diagram</strong></summary>
+
+![XOR gate circuit diagram — replace this placeholder with the XOR gate circuit screenshot](ADD_XOR_GATE_CIRCUIT_DIAGRAM_IMAGE_URL)
+
+</details>
+
+<details open>
+<summary><strong>XNOR gate circuit diagram</strong></summary>
+
+![XNOR gate circuit diagram — replace this placeholder with the XNOR gate circuit screenshot](ADD_XNOR_GATE_CIRCUIT_DIAGRAM_IMAGE_URL)
 
 </details>
 
