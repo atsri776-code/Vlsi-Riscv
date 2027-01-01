@@ -1,254 +1,327 @@
-# Assignment 2 — Student-ID-Based Pipelined Arithmetic Using TL-Verilog
+# Assignment 02 | Student-ID-Based Pipelined Arithmetic Using TL-Verilog
 
-> **Course / Lab:** Digital Design and Computer Architecture  
-> **Platform:** [Makerchip](https://makerchip.com/) · TL-Verilog  
-> **Assignment:** 02
+**Design and Simulation Report**  
+**HDL:** Transaction-Level Verilog (TL-Verilog) · **Simulation Platform:** Makerchip
 
 ---
 
-## 1. Objective
+## 1. Assignment Overview
 
-Design and simulate a personalized pipelined arithmetic circuit using **Transaction-Level Verilog (TL-Verilog)** in Makerchip. The arithmetic expression, pipeline depth, and input-valid control are selected from the digits of the student's ID.
+### Objective
 
-The design must keep data and its corresponding valid signal aligned through every pipeline stage. The output is meaningful only when `valid_out = 1`.
+The objective of this assignment is to design and simulate a **Student-ID-based pipelined arithmetic circuit** using TL-Verilog in Makerchip. Each student's design is personalized: the Student ID determines the arithmetic expression, the number of pipeline stages, and the input-valid control method.
 
-## 2. Student-ID-Based Configuration
+The completed design must produce the required arithmetic result while maintaining correct alignment between the data travelling through the pipeline and its associated valid signal. An output value is considered meaningful only when **`valid_out = 1`**.
 
-### 2.1 Student details
+### Design flow
 
-| Parameter | Value |
+1. Read the required digits from the five-digit Student ID.
+2. Derive the four arithmetic operands (A, B, C and D).
+3. Identify the assigned arithmetic expression.
+4. Determine the required pipeline depth.
+5. implement the specified input-valid control.
+6. Partition the arithmetic computation across the pipeline stages.
+7. Implement and simulate the design in Makerchip.
+8. Compare the simulated result with the manually calculated result and analyse the waveform.
+
+---
+
+## 2. Student-ID-Based Design Specification
+
+### 2.1 Student information
+
+| Design parameter | Assigned value |
 |---|---|
-| Student ID | **[Enter your 5-digit Student ID]** |
-| First digit | [d₁] |
-| Second-last digit | [d₄] |
-| Last digit | [d₅] |
+| Student ID | **[Enter five-digit Student ID]** |
+| First digit (d₁) | [Value] |
+| Second-last digit (d₄) | [Value] |
+| Last digit (d₅) | [Value] |
 
-### 2.2 Operand derivation
+### 2.2 Derivation of arithmetic operands
 
-For Student ID `d₁d₂d₃d₄d₅`, the assignment defines the operands as:
+Represent the five-digit Student ID as **d₁d₂d₃d₄d₅**. The operands are obtained using the exact rules given in the assignment.
 
-| Operand | Derivation | Calculated value |
-|---|---|---:|
-| A | First two digits = `10d₁ + d₂` | [A] |
-| B | Middle digit = `d₃` | [B] |
-| C | Last two digits = `10d₄ + d₅` | [C] |
-| D | Sum of all five digits | [D] |
+| Operand | Derivation rule | Derived value |
+|:--:|---|:--:|
+| **A** | First two digits: 10d₁ + d₂ | [A] |
+| **B** | Middle digit: d₃ | [B] |
+| **C** | Last two digits: 10d₄ + d₅ | [C] |
+| **D** | Sum of all five digits: d₁ + d₂ + d₃ + d₄ + d₅ | [D] |
 
-### 2.3 Assigned arithmetic operation
+**Substitution:**
 
-The operation is selected using the **last digit** of the Student ID.
+- A = 10([d₁]) + [d₂] = **[A]**
+- B = [d₃] = **[B]**
+- C = 10([d₄]) + [d₅] = **[C]**
+- D = [d₁] + [d₂] + [d₃] + [d₄] + [d₅] = **[D]**
 
-| Last digit | Assigned operation |
-|---|---|
-| 0, 1 | `Y = (A + B) × C` |
-| 2, 3 | `Y = (A − B) × C` |
-| 4, 5 | `Y = (A + B) × C + D` |
-| 6, 7 | `Y = (A × B) + C` |
-| 8, 9 | `Y = (A + B + C) × D` |
+### 2.3 Selection of the arithmetic operation
 
-**Selected operation:** [Enter the operation assigned to your Student ID]
+The **last digit (d₅)** selects the arithmetic expression. The assigned expression must be implemented without changing the operation.
 
-### 2.4 Required pipeline depth
+| Last digit | Required arithmetic expression |
+|:--:|---|
+| 0 or 1 | Y = (A + B) × C |
+| 2 or 3 | Y = (A − B) × C |
+| 4 or 5 | Y = (A + B) × C + D |
+| 6 or 7 | Y = (A × B) + C |
+| 8 or 9 | Y = (A + B + C) × D |
 
-The pipeline depth is selected using the **second-last digit**.
+**Selected operation:** **[Enter the assigned expression]**
+
+### 2.4 Selection of pipeline depth
+
+The **second-last digit (d₄)** determines the required number of pipeline stages.
 
 | Second-last digit | Required pipeline depth |
-|---|---:|
-| 0, 1, 2 | 2 stages |
-| 3, 4, 5 | 3 stages |
-| 6, 7, 8, 9 | 4 stages |
+|:--:|:--:|
+| 0, 1 or 2 | 2 stages |
+| 3, 4 or 5 | 3 stages |
+| 6, 7, 8 or 9 | 4 stages |
 
-**Selected pipeline depth:** [2 / 3 / 4] stages
+**Selected pipeline depth:** **[2 / 3 / 4] stages**
 
-### 2.5 Valid-control condition
+The arithmetic computation must be distributed across the selected number of stages. Intermediate results are carried forward through the pipeline so that the design can process transactions in a staged manner.
 
-The valid-control behavior is selected using the **first digit**.
+### 2.5 Selection of input-valid control
 
-| First digit | Input acceptance condition |
-|---|---|
-| 0, 1, 2 | Accept input data every cycle |
-| 3, 4, 5 | Accept input data on alternate cycles: `1, 0, 1, 0, ...` |
-| 6, 7, 8, 9 | Accept input data only when `enable = 1` |
+The **first digit (d₁)** determines when new input data is accepted.
 
-**Selected valid-control condition:** [Enter the assigned condition]
+| First digit | Required input-valid behaviour |
+|:--:|---|
+| 0, 1 or 2 | Accept input data every clock cycle. |
+| 3, 4 or 5 | Accept input data on alternate cycles: 1, 0, 1, 0, ... |
+| 6, 7, 8 or 9 | Accept input data only when `enable = 1`. |
 
-The valid signal must pass through the same number of pipeline stages as the data. The output must be treated as valid only when `valid_out = 1`.
+**Selected valid-control method:** **[Enter the assigned condition]**
+
+The input-valid condition identifies cycles in which a new transaction is accepted. Its valid information must travel through the pipeline with that transaction. Therefore, the output-valid signal must identify the exact cycle in which the corresponding output data is available.
 
 ---
 
-## 3. Design Approach
+## 3. Pipelined Architecture and Design Methodology
 
-The arithmetic expression is divided across the required number of pipeline stages. Intermediate results are registered between stages so that the computation progresses through the pipeline.
+### 3.1 Understanding the pipeline
 
-The implementation follows these principles:
+A pipeline divides a computation into multiple sequential stages. Instead of completing the entire arithmetic expression in one stage, the design performs a portion of the computation at each stage and passes the intermediate result to the next stage.
 
-1. Derive A, B, C, and D directly from the Student ID.
-2. Implement only the arithmetic operation assigned by the last digit.
-3. Distribute the arithmetic operations across the required pipeline stages.
-4. Generate the input-valid condition according to the first digit.
-5. Propagate the valid signal through every stage alongside the corresponding data.
-6. Use signal widths that are sufficient for intermediate and final arithmetic values.
-7. Consider the output meaningful only when `valid_out` is asserted.
+For this assignment:
 
-### 3.1 Pipeline stage partitioning
+- **Input:** The operands A, B, C and D, together with the input-valid control.
+- **Processing stages:** The assigned arithmetic expression is divided into the required number of stages.
+- **Intermediate data:** Each stage produces or forwards the value required by the following stage.
+- **Valid propagation:** The valid information advances with the corresponding transaction.
+- **Output:** The final arithmetic result is meaningful when `valid_out = 1`.
 
-Document the actual partitioning used in the Makerchip implementation.
+Pipeline stages must be arranged so that an intermediate result is not used before it is available. The number of stages must match the Student-ID-based requirement.
 
-| Stage | Operation / responsibility | Output or intermediate signal |
+### 3.2 Pipeline stage allocation
+
+Complete this table according to the actual TL-Verilog implementation. The stage descriptions should identify the operation performed and the intermediate value passed forward.
+
+| Pipeline stage | Arithmetic operation / responsibility | Result forwarded |
 |---|---|---|
-| Stage 1 | [Describe the first operation] | [Signal name] |
-| Stage 2 | [Describe the next operation] | [Signal name] |
-| Stage 3 | [If applicable] | [Signal name] |
-| Stage 4 | [If applicable] | [Signal name] |
+| Stage 1 | [Describe the first operation] | [Intermediate signal] |
+| Stage 2 | [Describe the second operation] | [Intermediate signal / final result] |
+| Stage 3 | [Complete if the design uses 3 or 4 stages] | [Intermediate signal / final result] |
+| Stage 4 | [Complete only if the design uses 4 stages] | [Final result] |
 
-*Use only the rows corresponding to the pipeline depth assigned to your Student ID.*
+*Retain only the stages used in the assigned design. Do not add or remove stages from the required pipeline depth.*
 
-### 3.2 Pipeline block diagram
+### 3.3 Pipeline architecture diagram
 
-Add the block diagram of the implemented design below.
+The diagram should show the input operands, the arithmetic operation performed in each stage, the intermediate data path, and the valid-signal path.
 
-<!-- Replace this placeholder with your pipeline block diagram. -->
-**[Pipeline block diagram — upload image here]**
+**[Insert the pipeline architecture / block diagram here]**
 
 ---
 
-## 4. TL-Verilog Implementation
+## 4. TL-Verilog Design and Implementation
 
-**Tool:** Makerchip  
-**Language:** TL-Verilog
+### 4.1 Development environment
 
-The complete TL-Verilog source code used for the design is included in the submission evidence below.
+| Item | Description |
+|---|---|
+| Design language | Transaction-Level Verilog (TL-Verilog) |
+| Development and simulation platform | Makerchip |
+| Design type | Student-ID-based pipelined arithmetic circuit |
+| Pipeline depth | [2 / 3 / 4] stages |
+| Input control | [Assigned valid-control method] |
 
-<!-- Add your final TL-Verilog source code here, or upload it as a separate file and link it. -->
+### 4.2 Implementation explanation
+
+The TL-Verilog design implements the arithmetic expression selected from the Student ID. The computation is organised into the required pipeline stages, with intermediate values passed between stages.
+
+The implementation must address the following design requirements:
+
+1. **Operand assignment:** Use the calculated values of A, B, C and D derived from the Student ID.
+2. **Arithmetic functionality:** Implement the exact expression assigned by the last digit.
+3. **Pipeline organisation:** Distribute the arithmetic operations across the required number of stages.
+4. **Input acceptance:** Apply the valid-control behaviour assigned by the first digit.
+5. **Valid propagation:** Carry the valid information through all pipeline stages.
+6. **Data-valid alignment:** Ensure that each output-valid indication belongs to the corresponding output transaction.
+7. **Signal width:** Select sufficient widths for operands, intermediate calculations and the final result to avoid unintended overflow.
+
+### 4.3 Complete TL-Verilog source code
+
+**[Insert the complete, tested TL-Verilog source code here, or upload the source file and provide its repository link.]**
 
 ```text
-[Paste the complete, tested TL-Verilog source code here]
+[Paste TL-Verilog source code]
 ```
 
-### 4.1 Implementation notes
+### 4.4 Design screenshot
 
-- The arithmetic expression matches the operation assigned by the Student ID.
-- The pipeline contains the required number of stages.
-- The valid-control logic follows the assigned input acceptance condition.
-- Valid information is propagated through all pipeline stages.
-- Data and valid signals remain aligned.
-- Signal widths are selected to prevent unintended arithmetic overflow.
+**[Insert a screenshot of the completed TL-Verilog design in Makerchip here.]**
 
 ---
 
-## 5. Manual Calculation and Expected Result
+## 5. Manual Arithmetic Calculation
 
-Substitute the derived operand values into the assigned arithmetic expression and calculate the expected result independently.
+Before checking the simulation, calculate the expected output using the derived operand values. This provides an independent reference for verifying the arithmetic implementation.
 
-| Parameter | Value |
+### 5.1 Operand summary
+
+| Operand / parameter | Value |
 |---|---:|
 | A | [A] |
 | B | [B] |
 | C | [C] |
 | D | [D] |
-| Assigned expression | [Expression] |
-| Expected output | [Calculated Y] |
+| Selected expression | [Assigned expression] |
 
-**Manual calculation:**
+### 5.2 Step-by-step calculation
+
+**Assigned expression:**
 
 ```text
-[Show the substitution of A, B, C and D into the assigned expression.]
-[Show the intermediate calculation steps.]
-[Final expected result: Y = ...]
+[Write the selected arithmetic expression]
 ```
 
-The manually calculated result is used to verify the output produced by the TL-Verilog simulation.
+**Substitution of operands:**
+
+```text
+[Replace A, B, C and D with their derived values]
+```
+
+**Intermediate calculation:**
+
+```text
+[Show each arithmetic step in the correct order]
+```
+
+**Expected final result:**
+
+```text
+Y = [Calculated result]
+```
+
+The final value obtained manually is the reference value for checking the output of the Makerchip simulation.
 
 ---
 
-## 6. Simulation Results
+## 6. Simulation and Waveform Analysis
 
-The design was implemented and simulated in Makerchip. Add the actual screenshots captured from your simulation in the relevant sections below.
+The design is simulated in Makerchip to examine its arithmetic behaviour, pipeline progression and valid-signal timing. Insert the actual screenshots captured from the completed simulation in the spaces below.
 
-### 6.1 Makerchip design / source view
+### 6.1 Makerchip simulation view
 
-<!-- Upload your actual Makerchip design screenshot and replace the path below. -->
-![Makerchip TL-Verilog design](images/makerchip-design.png)
+**[Insert the actual Makerchip simulation / design screenshot here.]**
 
 ### 6.2 Simulation waveform
 
-<!-- Upload your actual waveform screenshot and replace the path below. -->
-![TL-Verilog simulation waveform](images/simulation-waveform.png)
+**[Insert the actual waveform screenshot here. Ensure the relevant input, intermediate, output and valid signals are visible.]**
 
-### 6.3 Output verification
+### 6.3 Interpretation of the waveform
 
-| Verification item | Expected behavior | Observed result |
+Use the uploaded waveform to explain the following observations:
+
+- **Input acceptance:** Identify the clock cycles in which input data is accepted according to the assigned valid-control condition.
+- **Stage progression:** Trace how the accepted input and its intermediate arithmetic values move through successive pipeline stages.
+- **Valid propagation:** Explain how the valid signal advances with the corresponding transaction.
+- **Output availability:** Identify when `valid_out` is asserted and explain why the output is meaningful in that cycle.
+- **Arithmetic correctness:** Compare the output value, when valid, with the expected result from the manual calculation.
+
+### 6.4 Simulation verification summary
+
+| Verification parameter | Expected behaviour | Actual simulation observation |
 |---|---|---|
-| Arithmetic output | Matches the manually calculated Y | [Enter observed result] |
-| Pipeline latency | Matches the configured pipeline depth | [Enter observed latency] |
-| Input-valid behavior | Follows the assigned valid-control condition | [Enter observation] |
-| Output-valid behavior | Asserted when the corresponding output is meaningful | [Enter observation] |
-| Data-valid alignment | Data and valid signals correspond to the same transaction | [Enter observation] |
+| Arithmetic result | Must match the manually calculated result | [Enter observed result] |
+| Pipeline progression | Must follow the assigned stage count | [Enter observation] |
+| Input-valid control | Must follow the assigned acceptance pattern | [Enter observation] |
+| Output-valid signal | Must indicate when output data is meaningful | [Enter observation] |
+| Data-valid alignment | Valid indication must correspond to the correct transaction | [Enter observation] |
 
-*The screenshots and observations in this section should represent the actual Makerchip simulation.*
-
----
-
-## 7. Cycle-by-Cycle Pipeline Analysis
-
-Explain how an accepted input transaction moves through the pipeline. Use the actual signal names and observed cycle numbers from the simulation.
-
-| Clock cycle | Input / Stage 1 | Stage 2 | Stage 3 | Stage 4 | valid_out |
-|---|---|---|---|---|---|
-| Cycle 1 | [Input accepted / value] | — | — | — | [0/1] |
-| Cycle 2 | [Next input] | [Previous transaction] | — | — | [0/1] |
-| Cycle 3 | [Next input] | [Transaction] | [Transaction] | — | [0/1] |
-| Cycle 4 | [Next input] | [Transaction] | [Transaction] | [Transaction] | [0/1] |
-
-*Adjust the table to match the selected pipeline depth and actual valid-control pattern. Do not assume that every cycle contains a valid transaction.*
-
-### Waveform explanation
-
-Describe the following points with reference to the uploaded waveform:
-
-1. When the input data is accepted according to the assigned valid-control condition.
-2. How the input data and intermediate results move from one pipeline stage to the next.
-3. How the valid signal is delayed and propagated through the pipeline.
-4. When `valid_out` becomes high and why the output is meaningful at that point.
-5. Whether the observed output agrees with the manual calculation.
+*Fill the observation column using the actual simulation. Do not treat an output value as valid when `valid_out = 0`.*
 
 ---
 
-## 8. Pipeline Partitioning Justification
+## 7. Cycle-by-Cycle Pipeline Operation
 
-Explain why the arithmetic expression was divided in the implemented way.
+A cycle-by-cycle explanation demonstrates how an accepted transaction moves through the pipeline. Use the actual signal names, values and clock-cycle observations from the Makerchip waveform.
 
-- **Stage allocation:** Describe the operation performed in each stage.
-- **Sequential progression:** Explain how intermediate values are transferred between stages.
-- **Latency:** Relate the number of pipeline stages to the output latency observed in simulation.
-- **Valid alignment:** Explain how the valid signal follows the corresponding data.
-- **Correctness:** Explain how the final output was checked against the manual calculation.
+### 7.1 Pipeline tracking table
+
+The following is a reporting template. Update it to match the selected pipeline depth and the actual valid-control pattern.
+
+| Clock cycle | Input acceptance | Stage 1 | Stage 2 | Stage 3 | Stage 4 | Output valid |
+|---|---|---|---|---|---|---|
+| Cycle 1 | [Input / valid] | [Value or operation] | — | — | — | [0/1] |
+| Cycle 2 | [Input / valid] | [Value or operation] | [Value or operation] | — | — | [0/1] |
+| Cycle 3 | [Input / valid] | [Value or operation] | [Value or operation] | [Value or operation] | — | [0/1] |
+| Cycle 4 | [Input / valid] | [Value or operation] | [Value or operation] | [Value or operation] | [Value or operation] | [0/1] |
+| Cycle 5 | [Input / valid] | [Value or operation] | [Value or operation] | [Value or operation] | [Value or operation] | [0/1] |
+
+*Remove unused stage columns and extend the table if more cycles are needed to explain the waveform. The entries must reflect the actual simulation, not assumed values.*
+
+### 7.2 Explanation of data and valid-signal movement
+
+Describe the observed pipeline behaviour in sequence:
+
+1. **Input stage:** Explain when a new input transaction is accepted and identify the input-valid condition.
+2. **Intermediate stages:** Explain the arithmetic operation performed at each stage and identify the intermediate result transferred to the next stage.
+3. **Valid pipeline:** Explain how the valid signal follows the accepted transaction through the same pipeline progression.
+4. **Final stage:** Identify the cycle in which the final result becomes available and the corresponding output-valid signal is asserted.
+5. **Verification:** Confirm whether the output value matches the manually calculated result when the output-valid signal is high.
+
+---
+
+## 8. Justification of Pipeline Partitioning
+
+The arithmetic expression must be divided across the number of stages specified by the Student ID. Explain the implemented partitioning using the following points:
+
+- **Operation distribution:** Explain why each arithmetic operation or intermediate calculation is assigned to its particular stage.
+- **Intermediate results:** Describe how each stage generates the value required by the next stage.
+- **Required depth:** Show that the implementation uses the assigned two, three or four pipeline stages.
+- **Valid-signal synchronisation:** Explain how the valid signal is propagated to preserve its association with the corresponding data.
+- **Result verification:** Relate the final valid output to the independently calculated expected result.
+
+The justification should describe the actual stage arrangement in the submitted TL-Verilog design.
 
 ---
 
 ## 9. Conclusion
 
-The student-ID-based pipelined arithmetic circuit was designed using TL-Verilog and simulated in Makerchip. The implementation follows the assigned arithmetic expression, pipeline depth, and valid-control condition. The simulation waveform is used to examine the movement of data and valid signals across the pipeline and to verify the final arithmetic result.
+This assignment applies pipelined arithmetic design using TL-Verilog in the Makerchip environment. The Student ID provides the parameters needed to determine the operands, arithmetic expression, pipeline depth and input-valid behaviour. The design is organised into the required pipeline stages, and the valid signal is propagated alongside the associated data. The manual calculation and simulation waveform together provide the basis for verifying arithmetic correctness and understanding the cycle-by-cycle operation of the circuit.
 
 ---
 
 ## 10. Learning Outcomes
 
-After completing this assignment, the following concepts and practical skills are demonstrated:
+On completing this assignment, the following knowledge and practical skills are developed:
 
-- Deriving arithmetic operands and design constraints from a Student ID.
-- Translating an arithmetic expression into a pipelined hardware architecture.
-- Writing and understanding a TL-Verilog design in Makerchip.
-- Dividing arithmetic operations across multiple pipeline stages.
-- Understanding pipeline latency and the movement of intermediate data.
-- Implementing input-valid control for continuous, alternate-cycle, or enable-based acceptance.
-- Propagating valid signals through a pipeline while maintaining data-valid alignment.
-- Selecting appropriate signal widths for arithmetic operations.
-- Reading and interpreting simulation waveforms.
-- Verifying hardware output against an independent manual calculation.
-- Explaining pipeline partitioning and validating the behavior of a synchronous design.
+- **Student-ID-based hardware specification:** Derive arithmetic operands and design constraints systematically from a five-digit Student ID.
+- **Arithmetic hardware design:** Translate a specified mathematical expression into a hardware-oriented arithmetic datapath.
+- **TL-Verilog development:** Develop and simulate a pipelined design using Transaction-Level Verilog in Makerchip.
+- **Pipeline architecture:** Divide a computation into the required number of sequential stages and understand the role of intermediate results.
+- **Pipeline timing:** Analyse how data progresses through successive stages and relate the stage count to output latency.
+- **Valid-control implementation:** Apply continuous, alternate-cycle or enable-controlled input acceptance as specified.
+- **Data-valid synchronisation:** Maintain correct alignment between transaction data and its valid information throughout the pipeline.
+- **Arithmetic correctness:** Choose suitable signal widths and verify the final result against an independent manual calculation.
+- **Waveform interpretation:** Read simulation waveforms to identify input acceptance, stage progression and valid output cycles.
+- **Design justification:** Explain the selected pipeline partitioning and support the explanation with simulation observations.
 
 ---
 
 **WEEK 02 · ASSIGNMENT 02**  
-*Student-ID-Based Pipelined Arithmetic · TL-Verilog · Makerchip*
+*Pipelined Arithmetic Design | TL-Verilog | Makerchip*
