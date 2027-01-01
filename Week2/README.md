@@ -43,9 +43,9 @@ Digital circuits use binary values: **0 (LOW)** and **1 (HIGH)**. A logic gate p
 
 
 <details open>
-<summary><strong>Logic gate circuit diagram and simulation waveform</strong></summary>
+<summary><strong>Logic gate circuit diagram</strong></summary>
 
-![Logic gate circuit diagram and waveform — replace this placeholder with your combined screenshot](ADD_LOGIC_GATE_DIAGRAM_AND_WAVEFORM_IMAGE_URL)
+![Logic gate circuit diagram — replace this placeholder with your logic gate circuit screenshot](ADD_LOGIC_GATE_CIRCUIT_DIAGRAM_IMAGE_URL)
 
 </details>
 
@@ -169,10 +169,54 @@ endmodule
 ```
 
 
-<details open>
-<summary><strong>Logic-gate simulation output</strong></summary>
+#### Individual logic-gate simulation waveforms
 
-![Logic gate simulation output — replace with your simulation screenshot](ADD_LOGIC_GATE_SIMULATION_IMAGE_URL)
+<details open>
+<summary><strong>AND gate simulation waveform</strong></summary>
+
+![AND gate simulation waveform — replace with the AND gate waveform screenshot](ADD_AND_GATE_WAVEFORM_IMAGE_URL)
+
+</details>
+
+<details open>
+<summary><strong>OR gate simulation waveform</strong></summary>
+
+![OR gate simulation waveform — replace with the OR gate waveform screenshot](ADD_OR_GATE_WAVEFORM_IMAGE_URL)
+
+</details>
+
+<details open>
+<summary><strong>NOT gate simulation waveform</strong></summary>
+
+![NOT gate simulation waveform — replace with the NOT gate waveform screenshot](ADD_NOT_GATE_WAVEFORM_IMAGE_URL)
+
+</details>
+
+<details open>
+<summary><strong>NAND gate simulation waveform</strong></summary>
+
+![NAND gate simulation waveform — replace with the NAND gate waveform screenshot](ADD_NAND_GATE_WAVEFORM_IMAGE_URL)
+
+</details>
+
+<details open>
+<summary><strong>NOR gate simulation waveform</strong></summary>
+
+![NOR gate simulation waveform — replace with the NOR gate waveform screenshot](ADD_NOR_GATE_WAVEFORM_IMAGE_URL)
+
+</details>
+
+<details open>
+<summary><strong>XOR gate simulation waveform</strong></summary>
+
+![XOR gate simulation waveform — replace with the XOR gate waveform screenshot](ADD_XOR_GATE_WAVEFORM_IMAGE_URL)
+
+</details>
+
+<details open>
+<summary><strong>XNOR gate simulation waveform</strong></summary>
+
+![XNOR gate simulation waveform — replace with the XNOR gate waveform screenshot](ADD_XNOR_GATE_WAVEFORM_IMAGE_URL)
 
 </details>
 
