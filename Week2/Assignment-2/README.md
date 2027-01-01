@@ -1,7 +1,15 @@
 # Assignment 02 | Student-ID-Based Pipelined Arithmetic Using TL-Verilog
 
-**Design and Simulation Report**  
-**HDL:** Transaction-Level Verilog (TL-Verilog) · **Simulation Platform:** Makerchip
+**Design & Simulation Report**  
+
+| Project detail | Specification |
+|---|---|
+| Assignment | Week 02 · Assignment 02 |
+| Student ID | **24153** |
+| Design language | Transaction-Level Verilog (TL-Verilog) |
+| Simulation platform | Makerchip |
+| Design | 3-stage pipelined arithmetic circuit |
+| Assigned operation | `Y = (A − B) × C` |
 
 ---
 
@@ -67,7 +75,9 @@ The **last digit (d₅)** selects the arithmetic expression. The assigned expres
 | 6 or 7 | Y = (A × B) + C |
 | 8 or 9 | Y = (A + B + C) × D |
 
-**Selected operation:** **Y = (A − B) × C**
+**Selected operation:** **Y = (A − B) × C**  
+
+> **Design note:** Operand D is derived as required by the Student-ID rules, but it is not used in this selected arithmetic expression.
 
 ### 2.4 Selection of pipeline depth
 
@@ -127,9 +137,25 @@ Complete this table according to the actual TL-Verilog implementation. The stage
 
 *Retain only the stages used in the assigned design. Do not add or remove stages from the required pipeline depth.*
 
-### 3.3 Pipeline architecture diagram
+### 3.3 Pipeline architecture at a glance
 
-The submitted Makerchip DIAGRAM in Section 6.1 shows the input stage (@0), subtraction stage (@1), multiplication stage (@2), and the associated valid-signal path.
+```text
+INPUT OPERANDS + valid_in
+          │
+          ▼
+   Stage @0 — Input
+          │  A, B, C, D
+          ▼
+   Stage @1 — Subtraction
+          │  diff = A − B = 23
+          ▼
+   Stage @2 — Multiplication
+          │  Y = diff × C = 1219
+          ▼
+     OUTPUT + valid_out
+```
+
+The submitted Makerchip DIAGRAM in Section 6.1 provides the corresponding visual representation of the datapath and valid-signal path.
 
 ---
 
@@ -208,7 +234,7 @@ endmodule
 
 ### 4.4 Design screenshot
 
-The completed three-stage design architecture is shown in the DIAGRAM screenshot in Section 6.1.
+The completed design is documented by the Makerchip DIAGRAM in [Section 6.1](#61-makerchip-diagram-view). The source listing above is the implementation used for the submitted simulation.
 
 ---
 
@@ -256,6 +282,19 @@ Y = 1219
 
 The final value obtained manually is the reference value for checking the output of the Makerchip simulation.
 
+### 5.3 Number representation
+
+| Quantity | Decimal | Hexadecimal |
+|---|---:|---:|
+| A | 24 | `18` |
+| B | 1 | `01` |
+| C | 53 | `35` |
+| D | 15 | `0F` |
+| `diff` | 23 | `17` |
+| `Y` | **1219** | **`4C3`** |
+
+The hexadecimal values above make it easier to compare the manual calculation with the values displayed in the waveform.
+
 ---
 
 ## 6. Simulation and Waveform Analysis
@@ -295,13 +334,15 @@ The submitted waveform provides the following observations:
 | Output-valid signal | Must indicate when output data is meaningful | `valid_out` is propagated to the output stage |
 | Data-valid alignment | Valid indication must correspond to the correct transaction | Valid signals progress through `valid_in`, `valid_1` and `valid_out` |
 
-The waveform confirms the expected arithmetic value. Interpret the output as a valid transaction only when `valid_out = 1`.
+The waveform confirms that the displayed arithmetic result matches the independently calculated value. Interpret the output as a valid transaction only when `valid_out = 1`.
+
+**Verification-scope note:** The source code's `*passed` signal is driven by the cycle counter (`*cyc_cnt > 40`), while `*failed` is tied low. These status signals indicate simulation completion in this implementation; they are not an independent arithmetic assertion. Arithmetic correctness is therefore checked here by comparing the observed waveform value with the manual calculation.
 
 ---
 
-## 7. Cycle-by-Cycle Pipeline Operation
+## 7. Transaction Flow Through the Pipeline
 
-A cycle-by-cycle explanation demonstrates how an accepted transaction moves through the pipeline. Use the actual signal names, values and clock-cycle observations from the Makerchip waveform.
+This section follows one transaction through the three stages. The stage labels describe the logical progression in the submitted TL-Verilog design; exact clock-cycle numbering should be read from the waveform.
 
 ### 7.1 Pipeline tracking table
 
@@ -323,17 +364,17 @@ The waveform shows continuous input acceptance and the progression of the valid 
 
 ---
 
-## 8. Justification of Pipeline Partitioning
+## 8. Design Decisions and Pipeline Justification
 
-The arithmetic expression must be divided across the number of stages specified by the Student ID. Explain the implemented partitioning using the following points:
+The three-stage partition follows the pipeline depth selected from the second-last digit of Student ID 24153. Each stage has a distinct responsibility:
 
-- **Operation distribution:** Explain why each arithmetic operation or intermediate calculation is assigned to its particular stage.
-- **Intermediate results:** Describe how each stage generates the value required by the next stage.
-- **Required depth:** Show that the implementation uses the assigned two, three or four pipeline stages.
-- **Valid-signal synchronisation:** Explain how the valid signal is propagated to preserve its association with the corresponding data.
-- **Result verification:** Relate the final valid output to the independently calculated expected result.
+1. **Input stage (@0):** Establishes the operand values and input-valid condition. Keeping input definition in the first stage provides a clear starting point for the transaction.
+2. **Subtraction stage (@1):** Computes `A − B`, producing the intermediate result `diff = 23`. This value is the input required by the final arithmetic operation.
+3. **Multiplication stage (@2):** Multiplies the intermediate result by C to produce `Y = 1219` and propagates the valid indication to the output.
 
-In the submitted design, the first stage captures the operands, the second stage performs subtraction, and the third stage performs multiplication. This partition follows the required three-stage depth and makes the intermediate subtraction result available to the multiplication stage. The valid signal is propagated alongside the data so that the output is interpreted only when `valid_out` is asserted.
+This organisation implements the required three stages without changing the assigned expression. The valid path (`valid_in` → `valid_1` → `valid_out`) follows the same stage progression as the arithmetic data. Since input acceptance is continuous, a new transaction can enter the input stage on each cycle while earlier transactions advance through later stages.
+
+**Implementation boundary:** The submitted source uses fixed operand constants, so the waveform demonstrates this configured transaction and the stage/valid-signal structure. It does not by itself demonstrate externally varying input values or a separate assertion-based testbench.
 
 ---
 
