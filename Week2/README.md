@@ -523,7 +523,9 @@ A hardware design can use two multipliers and an adder to calculate a²+b². A s
 
 **Pythagorean computation — experiment evidence**
 
-![Pythagorean computation circuit and simulation — add the actual experiment screenshot here](ADD_PYTHAGOREAN_CIRCUIT_AND_WAVEFORM_IMAGE_URL)
+
+<img width="1600" height="1000" alt="WhatsApp Image 2026-12-31 at 8 08 06 PM" src="https://github.com/user-attachments/assets/5aacb9ea-e038-425a-b88e-9feb8e89aa58" />
+
 
 **FPGA multiplier circuit / design diagram**
 
