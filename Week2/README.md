@@ -54,7 +54,7 @@ Week2/
 
 ---
 
-## Module 01 | Fundamental Logic Gates
+<a id="logic-gates"></a>
 
 ## 01 | Fundamental Logic Gates
 
