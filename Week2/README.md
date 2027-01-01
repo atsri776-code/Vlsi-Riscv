@@ -1191,21 +1191,16 @@ Check that instructions advance through the five stages, register writes are cor
 
 ---
 
-## Evidence completion checklist
+## Documentation Overview
 
-| Experiment evidence | Status |
-|---|---|
-| Logic-gate circuit diagrams and individual waveforms | Present |
-| Half Adder and Full Adder diagrams and waveforms | Present |
-| MUX diagram and waveform | Present |
-| FPGA multiplier diagram and waveform | Present |
-| Fibonacci code/diagram and waveform | Present |
-| Validity experiment combined evidence | Present |
-| RISC-V pipeline combined evidence and waveform | Present |
-| Pythagorean experiment screenshot | Pending |
-| RISC-V processor datapath conceptual block diagram | Present |
+This Week 02 document brings the experiment notes, design explanations, and supporting evidence together in one place.
 
- > **Evidence note:** The Pythagorean experiment screenshot is still pending. The RISC-V datapath is currently documented with a conceptual Mermaid block diagram; it is not an uploaded hardware screenshot.
+- **Digital logic design:** Gate-level diagrams and individual simulation waveforms are included, followed by combinational and sequential circuit explanations.
+- **Experiment evidence:** Circuit/code captures and simulation results are placed alongside their corresponding topics, including the Pythagorean experiment.
+- **RISC-V architecture:** The processor section covers the five-stage pipeline, instruction flow, data dependencies, forwarding, stalls, and flush behaviour.
+- **Technical diagrams:** Mermaid diagrams are used where they clarify architecture or signal flow. The RISC-V datapath illustration is a conceptual block diagram, not a screenshot of a hardware implementation.
+
+The material is organized by topic so that each explanation can be read together with its relevant design evidence.
 
 <div align="center">
 
