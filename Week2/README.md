@@ -1,32 +1,60 @@
 <div align="center">
 
 # DIGITAL SYSTEMS & RISC-V DESIGN
-### Week 02 | Laboratory Record and Technical Notes
+### WEEK 02 · LABORATORY WORKBOOK & ASSIGNMENT PORTFOLIO
 
-**Logic Design** · **Combinational Systems** · **Sequential Systems** · **Processor Architecture**
+**Logic Design** · **Combinational Circuits** · **Sequential Circuits** · **RISC-V Architecture**
 
 </div>
 
 ---
 
-> **DOCUMENT OVERVIEW**
->
-> A consolidated technical record of the Week 02 laboratory topics. Each part combines the underlying concepts with equations, truth tables, HDL examples, functional diagrams and simulation evidence. Experimental observations should be recorded from the actual design output.
+## Week 02 at a glance
 
-## Navigation
+This folder brings together the Week 02 theory, design exercises, HDL examples, circuit diagrams, simulation evidence and the separate TL-Verilog assignment. Start with the four learning modules below, then open Assignment 02 for the student-ID-based pipelined arithmetic implementation.
 
-| Part | Topic | Coverage |
+| Learning path | Module | What you will find |
 |---|---|---|
-| **A** | [Fundamental Logic Gates](#logic-gates) | Boolean operations, truth tables, Boolean algebra, universal gates, Verilog and simulation |
-| **B** | [Combinational Circuit Design](#combinational-design) | Half/Full Adders, MUX, Pythagorean arithmetic, FPGA multiplication and ripple-carry adder |
-| **C** | [Sequential Circuit Design](#sequential-design) | Clock, D flip-flop, Fibonacci generator, validity signal, timing and verification |
-| **D** | [RISC-V Architecture and Pipelining](#risc-v-architecture) | Processor datapath, five-stage pipeline, hazards, forwarding, stalls, flushes and performance |
+| **01 · Foundations** | [Fundamental Logic Gates](#logic-gates) | Boolean operations, truth tables, Boolean algebra, universal gates, Verilog and waveforms |
+| **02 · Combinational design** | [Combinational Circuit Design](#combinational-design) | Half/Full Adders, multiplexers, arithmetic exercises, FPGA multiplication and adder concepts |
+| **03 · Sequential design** | [Sequential Circuit Design](#sequential-design) | Clocking, D flip-flops, Fibonacci sequence generation, state, timing and verification |
+| **04 · Processor concepts** | [RISC-V Architecture and Pipelining](#risc-v-architecture) | Processor datapath, instruction stages, pipeline hazards, forwarding, stalls and flushes |
+
+## Assignment portfolio
+
+| Folder | Work | Main deliverables |
+|---|---|---|
+| [**Assignment-2**](Assignment-2/README.md) | Student-ID-based pipelined arithmetic using TL-Verilog | Operand derivation, 3-stage pipeline design, Makerchip source, DIAGRAM and waveform analysis |
+
+**Quick access:** [Open Assignment 02 →](Assignment-2/README.md)
+
+## Suggested way to use this folder
+
+1. **Learn the concepts** in Modules 01–04 in order.
+2. **Study the equations and examples** alongside the circuit and block diagrams.
+3. **Review the HDL snippets** to connect the logic with its implementation.
+4. **Inspect the simulation evidence** and compare observed outputs with expected behaviour.
+5. **Open Assignment 02** to see how pipeline concepts are applied in a complete TL-Verilog exercise.
+
+## Folder structure
+
+```text
+Week2/
+├── README.md                 # Week 02 workbook and learning modules
+└── Assignment-2/
+    └── README.md             # TL-Verilog pipelined arithmetic assignment
+```
+
+## Documentation guide
+
+- The four modules are documented in this README and can be opened directly using the navigation table.
+- Assignment 02 is maintained in its own folder so its specification, source code, calculations and simulation evidence remain together.
+- Circuit diagrams and waveforms are placed with the topic they demonstrate; the assignment's Makerchip DIAGRAM and waveform are documented in its own report.
+- HDL examples are educational references. For an actual submission, use the implementation and simulation evidence from the corresponding experiment.
 
 ---
 
----
-
-<a id="logic-gates"></a>
+## Module 01 | Fundamental Logic Gates
 
 ## 01 | Fundamental Logic Gates
 
