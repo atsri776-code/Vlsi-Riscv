@@ -17,14 +17,16 @@
 
 | Part | Topic | Coverage |
 |---|---|---|
-| **A** | Fundamental Logic Gates | Boolean operations, truth tables, Boolean algebra, universal gates, Verilog and simulation |
-| **B** | Combinational Circuit Design | Half/Full Adders, MUX, Pythagorean arithmetic, FPGA multiplication and ripple-carry adder |
-| **C** | Sequential Circuit Design | Clock, D flip-flop, Fibonacci generator, validity signal, timing and verification |
-| **D** | RISC-V Architecture and Pipelining | Processor datapath, five-stage pipeline, hazards, forwarding, stalls, flushes and performance |
+| **A** | [Fundamental Logic Gates](#logic-gates) | Boolean operations, truth tables, Boolean algebra, universal gates, Verilog and simulation |
+| **B** | [Combinational Circuit Design](#combinational-design) | Half/Full Adders, MUX, Pythagorean arithmetic, FPGA multiplication and ripple-carry adder |
+| **C** | [Sequential Circuit Design](#sequential-design) | Clock, D flip-flop, Fibonacci generator, validity signal, timing and verification |
+| **D** | [RISC-V Architecture and Pipelining](#risc-v-architecture) | Processor datapath, five-stage pipeline, hazards, forwarding, stalls, flushes and performance |
 
 ---
 
 ---
+
+<a id="logic-gates"></a>
 
 ## 01 | Fundamental Logic Gates
 
@@ -301,6 +303,8 @@ Each waveform is provided separately to make the input/output transitions easy t
 ---
 
 ---
+
+<a id="combinational-design"></a>
 
 ## 02 | Combinational Circuit Design
 
@@ -658,6 +662,8 @@ endmodule
 
 ---
 
+<a id="sequential-design"></a>
+
 ## 03 | Sequential Circuit Design
 
 ### 3.1 Introduction
@@ -897,6 +903,8 @@ endmodule
 ---
 
 ---
+
+<a id="risc-v-architecture"></a>
 
 ## 04 | RISC-V Architecture and Pipelining
 
@@ -1189,7 +1197,15 @@ Check that instructions advance through the five stages, register writes are cor
 
 ---
 
----
+## Key Learning Outcomes
+
+After studying and reviewing the four parts of this record, the learner should be able to:
+
+- Explain Boolean operations and verify logic-gate behaviour using truth tables and simulation waveforms.
+- Design and analyse basic combinational circuits, including adders, multiplexers and arithmetic datapaths.
+- Describe how clocked sequential circuits store state and how timing affects their operation.
+- Explain the RISC-V instruction flow through a five-stage pipeline and identify common data and control hazards.
+- Relate HDL descriptions, circuit diagrams and simulation evidence during digital-system verification.
 
 ## Documentation Overview
 
