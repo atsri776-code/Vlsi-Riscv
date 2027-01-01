@@ -161,8 +161,6 @@ The implementation must address the following design requirements:
 
 ### 4.3 Complete TL-Verilog source code
 
-<img width="1600" height="1000" alt="Makerchip TL-Verilog source code for Student ID 24153" src="https://github.com/user-attachments/assets/6be14169-e38f-4eac-bb1c-873fec0ab727" />
-
 The following is the source used for the submitted simulation.
 
 ```text
