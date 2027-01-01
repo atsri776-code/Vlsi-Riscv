@@ -121,17 +121,15 @@ Complete this table according to the actual TL-Verilog implementation. The stage
 
 | Pipeline stage | Arithmetic operation / responsibility | Result forwarded |
 |---|---|---|
-| Stage 1 | [Describe the first stage of your implemented design] | [Intermediate signal] |
-| Stage 2 | [Describe the second stage of your implemented design] | [Intermediate signal] |
-| Stage 3 | [Describe the final stage of your implemented design] | [Final result] |
+| Stage 1 (@0) | Load the constant operands A, B, C and D and assert the input-valid signal. | A, B, C, D and valid_in |
+| Stage 2 (@1) | Subtract B from A. | diff = A − B = 23; valid_1 |
+| Stage 3 (@2) | Multiply the subtraction result by C and propagate the valid signal. | Y = diff × C = 1219; valid_out |
 
 *Retain only the stages used in the assigned design. Do not add or remove stages from the required pipeline depth.*
 
 ### 3.3 Pipeline architecture diagram
 
-The diagram should show the input operands, the arithmetic operation performed in each stage, the intermediate data path, and the valid-signal path.
-
-**[Insert the pipeline architecture / block diagram here]**
+The submitted Makerchip DIAGRAM in Section 6.1 shows the input stage (@0), subtraction stage (@1), multiplication stage (@2), and the associated valid-signal path.
 
 ---
 
@@ -163,8 +161,11 @@ The implementation must address the following design requirements:
 
 ### 4.3 Complete TL-Verilog source code
 
-<img width="1600" height="1000" alt="WhatsApp Image 2027-01-01 at 10 30 14 PM" src="https://github.com/user-attachments/assets/6be14169-e38f-4eac-bb1c-873fec0ab727" />
+<img width="1600" height="1000" alt="Makerchip TL-Verilog source code for Student ID 24153" src="https://github.com/user-attachments/assets/6be14169-e38f-4eac-bb1c-873fec0ab727" />
 
+The following is the source used for the submitted simulation.
+
+```text
 \m5_TLV_version 1d: tl-x.org
 \m5
 
@@ -204,11 +205,12 @@ The implementation must address the following design requirements:
 
 \SV
 endmodule
+```
 
 
 ### 4.4 Design screenshot
 
-**[Insert the Makerchip DIAGRAM screenshot here to show the three-stage pipeline architecture.]**
+The completed three-stage design architecture is shown in the DIAGRAM screenshot in Section 6.1.
 
 ---
 
@@ -251,7 +253,7 @@ Y = 1150 + 69
 **Expected final result:**
 
 ```text
-Y = **1219**
+Y = 1219
 ```
 
 The final value obtained manually is the reference value for checking the output of the Makerchip simulation.
@@ -272,29 +274,30 @@ The design is simulated in Makerchip to examine its arithmetic behaviour, pipeli
 <img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/739781b9-9787-41c9-a997-ef43a71c5e57" />
 
 
-*Only the DIAGRAM and WAVEFORM views are included in this report. A separate VIZ screenshot is not required.*
+
 
 ### 6.3 Interpretation of the waveform
 
-Use the uploaded waveform to explain the following observations:
+The submitted waveform provides the following observations:
 
-- **Input acceptance:** Identify the clock cycles in which input data is accepted according to the assigned valid-control condition.
-- **Stage progression:** Trace how the accepted input and its intermediate arithmetic values move through successive pipeline stages.
-- **Valid propagation:** Explain how the valid signal advances with the corresponding transaction.
-- **Output availability:** Identify when `valid_out` is asserted and explain why the output is meaningful in that cycle.
-- **Arithmetic correctness:** Compare the output value, when valid, with the expected result from the manual calculation.
+- **Input operands:** A = 24 (hex `18`), B = 1 (hex `01`), C = 53 (hex `35`) and D = 15 (hex `0F`).
+- **Subtraction result:** The waveform shows `diff = 23` (hex `17`).
+- **Final result:** The output is `Y = 1219` (hex `4C3`).
+- **Input acceptance:** `valid_in` remains asserted, matching the requirement to accept input every cycle.
+- **Valid propagation:** The valid indication advances through `valid_1` and `valid_out` along with the pipeline data.
+- **Output availability:** The final result is considered valid when `valid_out` is asserted.
 
 ### 6.4 Simulation verification summary
 
 | Verification parameter | Expected behaviour | Actual simulation observation |
 |---|---|---|
-| Arithmetic result | Must match the manually calculated result | [Enter observed result] |
-| Pipeline progression | Must follow the assigned stage count | [Enter observation] |
-| Input-valid control | Must follow the assigned acceptance pattern | [Enter observation] |
-| Output-valid signal | Must indicate when output data is meaningful | [Enter observation] |
-| Data-valid alignment | Valid indication must correspond to the correct transaction | [Enter observation] |
+| Arithmetic result | Must match the manually calculated result | **1219 (hex 4C3)** |
+| Pipeline progression | Must follow the assigned stage count | Three stages: @0, @1 and @2 |
+| Input-valid control | Must follow the assigned acceptance pattern | `valid_in` is asserted continuously |
+| Output-valid signal | Must indicate when output data is meaningful | `valid_out` is propagated to the output stage |
+| Data-valid alignment | Valid indication must correspond to the correct transaction | Valid signals progress through `valid_in`, `valid_1` and `valid_out` |
 
-*Fill the observation column using the actual simulation. Do not treat an output value as valid when `valid_out = 0`.*
+The waveform confirms the expected arithmetic value. Interpret the output as a valid transaction only when `valid_out = 1`.
 
 ---
 
@@ -304,26 +307,21 @@ A cycle-by-cycle explanation demonstrates how an accepted transaction moves thro
 
 ### 7.1 Pipeline tracking table
 
-The following is a reporting template. Update it to match the selected pipeline depth and the actual valid-control pattern.
+The waveform shows continuous input acceptance and the progression of the valid indication through the three stages. The table below describes the logical progression after reset; exact cycle numbering depends on the waveform cursor position.
 
-| Clock cycle | Input acceptance | Stage 1 | Stage 2 | Stage 3 | Output valid |
-|---|---|---|---|---|---|
-| Cycle 1 | [Record input / valid] | [Observed value] | — | — | [0/1] |
-| Cycle 2 | [Record input / valid] | [Observed value] | [Observed value] | — | [0/1] |
-| Cycle 3 | [Record input / valid] | [Observed value] | [Observed value] | [Observed value] | [0/1] |
-| Cycle 4 onward | [Record input / valid] | [Observed value] | [Observed value] | [Observed value] | [0/1] |
-
-*Remove unused stage columns and extend the table if more cycles are needed to explain the waveform. The entries must reflect the actual simulation, not assumed values.*
+| Pipeline progression | Input / stage activity | Valid signal |
+|---|---|---|
+| Stage @0 | Accept A = 24, B = 1, C = 53 and D = 15 | `valid_in` |
+| Stage @1 | Calculate `diff = 24 − 1 = 23` | `valid_1` |
+| Stage @2 | Calculate `Y = 23 × 53 = 1219` | `valid_out` |
+| Steady operation | A new input is accepted every cycle; earlier transactions continue through the pipeline | Valid indication advances with each transaction |
 
 ### 7.2 Explanation of data and valid-signal movement
 
-Describe the observed pipeline behaviour in sequence:
-
-1. **Input stage:** Explain when a new input transaction is accepted and identify the input-valid condition.
-2. **Intermediate stages:** Explain the arithmetic operation performed at each stage and identify the intermediate result transferred to the next stage.
-3. **Valid pipeline:** Explain how the valid signal follows the accepted transaction through the same pipeline progression.
-4. **Final stage:** Identify the cycle in which the final result becomes available and the corresponding output-valid signal is asserted.
-5. **Verification:** Confirm whether the output value matches the manually calculated result when the output-valid signal is high.
+1. **Input stage (@0):** The design assigns A = 24, B = 1, C = 53 and D = 15. Since the first Student-ID digit is 2, `valid_in` is asserted for continuous input acceptance.
+2. **Subtraction stage (@1):** The circuit calculates `diff = A − B = 24 − 1 = 23`. The input-valid indication is propagated as `valid_1`.
+3. **Multiplication stage (@2):** The circuit calculates `Y = diff × C = 23 × 53 = 1219`. The valid indication is propagated as `valid_out`.
+4. **Verification:** The waveform displays `diff = 17` in hexadecimal and `Y = 4C3` in hexadecimal, corresponding to decimal values 23 and 1219 respectively.
 
 ---
 
@@ -337,7 +335,7 @@ The arithmetic expression must be divided across the number of stages specified 
 - **Valid-signal synchronisation:** Explain how the valid signal is propagated to preserve its association with the corresponding data.
 - **Result verification:** Relate the final valid output to the independently calculated expected result.
 
-The justification should describe the actual stage arrangement in the submitted TL-Verilog design.
+In the submitted design, the first stage captures the operands, the second stage performs subtraction, and the third stage performs multiplication. This partition follows the required three-stage depth and makes the intermediate subtraction result available to the multiplication stage. The valid signal is propagated alongside the data so that the output is interpreted only when `valid_out` is asserted.
 
 ---
 
