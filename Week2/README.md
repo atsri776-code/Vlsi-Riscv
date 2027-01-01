@@ -1199,58 +1199,19 @@ Check that instructions advance through the five stages, register writes are cor
 
 ## Key Learning Outcomes
 
-By completing the topics and reviewing the associated circuit diagrams, HDL descriptions and simulation evidence in this document, the learner develops the following knowledge and practical skills.
+After completing the experiments and studying the concepts in this document, the learner should be able to:
 
-### 1. Digital Logic Fundamentals
+- Understand the fundamentals of digital logic and apply Boolean algebra to analyse and simplify logic expressions.
+- Explain the operation of basic logic gates and verify their functionality using truth tables and simulation waveforms.
+- Design and analyse combinational circuits such as Half Adders, Full Adders, multiplexers and arithmetic circuits.
+- Understand sequential circuit behaviour, clock-controlled state changes, flip-flops and timing relationships.
+- Develop and interpret HDL-based digital designs and use testbenches and simulation results to verify their operation.
+- Explain the RISC-V architecture, identify major processor components and describe the five-stage instruction pipeline.
+- Identify pipeline hazards and understand how forwarding, stalls, bubbles and flushes help maintain correct execution.
+- Interpret circuit diagrams, block diagrams, timing diagrams and waveforms to connect theoretical concepts with practical implementation.
+- Improve technical problem-solving, debugging and verification skills through digital-system design exercises.
 
-- Understand binary logic levels and explain how digital systems represent information using 0 and 1.
-- Describe the operation of AND, OR, NOT, NAND, NOR, XOR and XNOR gates using Boolean expressions and truth tables.
-- Apply Boolean algebra identities and De Morgan's theorems to simplify logic expressions.
-- Recognize NAND and NOR as universal gates and construct basic logic functions using either gate family.
-- Read Verilog descriptions of logic circuits and relate each assignment statement to its Boolean operation.
-- Use simulation waveforms to verify output behaviour for all possible two-input combinations.
-
-### 2. Combinational Circuit Design
-
-- Distinguish combinational circuits from other digital circuit types by understanding that their outputs depend on present inputs.
-- Explain and derive the Sum and Carry outputs of Half Adders and Full Adders.
-- Understand how a multiplexer selects one of several input signals using select lines.
-- Relate arithmetic expressions, such as the Pythagorean calculation, to a digital design and its expected output.
-- Explain the basic role of multiplication hardware in an FPGA-based arithmetic design.
-- Understand how carry propagates through a ripple-carry adder and how this affects its delay.
-- Interpret circuit diagrams and simulation results to check whether a combinational design behaves as expected.
-
-### 3. Sequential Circuit Design
-
-- Explain the role of a clock in synchronizing state changes in a sequential digital system.
-- Describe the operation of a D flip-flop and understand how it stores a one-bit value.
-- Differentiate combinational logic from sequential logic in terms of state and timing.
-- Understand how a Fibonacci sequence generator updates its stored values from one clock cycle to the next.
-- Explain the purpose of a validity signal in indicating when generated data should be considered meaningful.
-- Read timing diagrams and waveforms to relate clock edges, input changes, state updates and output behaviour.
-- Use simulation evidence to verify expected state transitions and identify timing-related mistakes.
-
-### 4. RISC-V Architecture and Pipelining
-
-- Understand the purpose of an Instruction Set Architecture and identify key features of the RISC-V approach.
-- Identify the major processor components, including the program counter, register file, ALU, control logic and memory interfaces.
-- Describe the purpose of the five common pipeline stages: Instruction Fetch, Instruction Decode, Execute, Memory Access and Write Back.
-- Explain how pipelining overlaps instruction execution to improve instruction throughput.
-- Recognize structural, data and control hazards and describe how they can affect correct instruction execution.
-- Explain forwarding, stalls, bubbles and flushes as techniques used to manage pipeline dependencies and control flow.
-- Trace simple RISC-V instructions and understand how register dependencies influence pipeline behaviour.
-- Identify useful processor signals in a simulation, including the PC, register values, ALU result, pipeline controls and memory signals.
-
-### 5. Practical Design and Verification Skills
-
-- Connect theoretical concepts with circuit-level implementations and HDL descriptions.
-- Read and interpret block diagrams, truth tables, timing diagrams and simulation waveforms.
-- Use testbench input sequences to exercise different operating conditions of a digital design.
-- Compare observed simulation behaviour with expected Boolean, arithmetic or sequential results.
-- Identify likely design errors by checking expressions, signal connections, timing and control conditions.
-- Present technical work in a structured format with explanations and supporting design evidence.
-
-**Overall outcome:** The learner gains a foundation in digital logic, combinational and sequential circuit design, HDL-based verification, and RISC-V processor pipelining. These concepts provide a basis for understanding and developing more complex digital systems.
+**Overall outcome:** Build a strong foundation in digital logic, combinational and sequential circuit design, simulation-based verification and RISC-V processor architecture.
 
 <div align="center">
 
