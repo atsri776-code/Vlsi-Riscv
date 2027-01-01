@@ -849,14 +849,14 @@ A common educational RISC pipeline has five stages:
 
 ```mermaid
 flowchart LR
-    IF["IF<br/>Instruction Fetch"] --> R1["IF/ID"]
-    R1 --> ID["ID<br/>Instruction Decode"]
+    IF["IF - Instruction Fetch"] --> R1["IF/ID"]
+    R1 --> ID["ID - Instruction Decode"]
     ID --> R2["ID/EX"]
-    R2 --> EX["EX<br/>Execute"]
+    R2 --> EX["EX - Execute"]
     EX --> R3["EX/MEM"]
-    R3 --> MEM["MEM<br/>Memory Access"]
+    R3 --> MEM["MEM - Memory Access"]
     MEM --> R4["MEM/WB"]
-    R4 --> WB["WB<br/>Write Back"]
+    R4 --> WB["WB - Write Back"]
 ```
 
 Pipeline registers hold the data and control information needed by the next stage.
