@@ -565,10 +565,6 @@ The product is 8 bits wide because the maximum unsigned 4-bit product is 15 × 1
 
 **Design points:** choose correct operand widths, decide signed or unsigned operation, check overflow, and inspect FPGA synthesis/resource reports when available.
 
-**Ripple-carry adder circuit diagram and waveform**
-
-![Ripple-carry adder circuit diagram and waveform — replace with the combined experiment screenshot](ADD_RIPPLE_CARRY_ADDER_DIAGRAM_AND_WAVEFORM_IMAGE_URL)
-
 ### 2.7 Ripple-carry adder
 
 A multi-bit ripple-carry adder connects Full Adders in series. Each stage adds one pair of bits and the carry from the previous stage.
@@ -927,28 +923,35 @@ The ISA is the specification; a processor is a hardware implementation of that s
 | Immediate generator | Extracts and extends immediate values |
 | Pipeline registers | Hold intermediate data and control between stages |
 
-<details>
-<summary><strong>RISC-V processor datapath diagram</strong></summary>
+### Processor datapath — conceptual block diagram
 
-![RISC-V datapath — replace with your processor block-diagram image](ADD_RISCV_DATAPATH_IMAGE_URL)
-
-</details>
-
-### Simplified processor datapath
+The following diagram is included as a clear reference because a separate processor datapath screenshot was not available. It illustrates the main datapath flow in a simple educational RISC-V processor.
 
 ```mermaid
-flowchart TD
-    PC["Program Counter"] --> IM["Instruction memory"]
-    IM --> DEC["Instruction decode / Control"]
-    DEC --> RF["Register file"]
-    RF --> ALU["ALU"]
-    ALU --> DM["Data memory"]
-    ALU --> WB["Write-back selection"]
-    DM --> WB
-    WB --> RF
-    PC --> NPC["Next PC logic"]
-    DEC --> NPC
-    NPC --> PC
+flowchart TB
+    PC["Program Counter (PC)"] --> IM["Instruction Memory"]
+    IM --> ID["Instruction Decode"]
+    ID --> CU["Control Unit"]
+    ID --> RF["Register File"]
+    RF --> A["Read Data 1"]
+    RF --> B["Read Data 2"]
+    ID --> IMM["Immediate Generator"]
+    A --> ALU["Arithmetic Logic Unit (ALU)"]
+    B --> MUXA["ALU Operand Selection"]
+    IMM --> MUXA
+    MUXA --> ALU
+    ALU --> ADDR["ALU Result / Memory Address"]
+    ADDR --> DM["Data Memory"]
+    B --> DM
+    ALU --> WBMUX["Write-Back Selection"]
+    DM --> WBMUX
+    WBMUX --> RF
+    PC --> NEXT["Next-PC Selection"]
+    ALU --> NEXT
+    NEXT --> PC
+    CU -. "control signals" .-> ALU
+    CU -. "memory control" .-> DM
+    CU -. "write enable" .-> RF
 ```
 
 ### 4.3 Five-stage pipeline
