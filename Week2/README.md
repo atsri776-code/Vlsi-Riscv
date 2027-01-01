@@ -315,12 +315,13 @@ A Half Adder adds two one-bit inputs, A and B, and produces Sum and Carry.
 - Sum: `S = A ⊕ B`
 - Carry: `C = A · B`
 
-<details open>
-<summary><strong>Half Adder circuit diagram and waveform</strong></summary>
+**Half Adder circuit diagram**
 
-![Half Adder diagram and waveform — replace with one combined screenshot if available](ADD_HALF_ADDER_DIAGRAM_AND_WAVEFORM_IMAGE_URL)
+![Half Adder circuit diagram — replace with the actual circuit screenshot](ADD_HALF_ADDER_CIRCUIT_DIAGRAM_IMAGE_URL)
 
-</details>
+**Makerchip waveform / simulation**
+
+![Half Adder waveform — replace with the actual simulation waveform screenshot](ADD_HALF_ADDER_WAVEFORM_IMAGE_URL)
 
 **Block diagram**
 
@@ -364,12 +365,13 @@ A Full Adder adds A, B, and an incoming carry (Cin). It produces Sum and carry-o
 - `Sum = A ⊕ B ⊕ Cin`
 - `Cout = AB + ACin + BCin`
 
-<details open>
-<summary><strong>Full Adder circuit diagram and waveform</strong></summary>
+**Full Adder circuit diagram**
 
-![Full Adder diagram and waveform — replace with one combined screenshot if available](ADD_FULL_ADDER_DIAGRAM_AND_WAVEFORM_IMAGE_URL)
+![Full Adder circuit diagram — replace with the actual circuit screenshot](ADD_FULL_ADDER_CIRCUIT_DIAGRAM_IMAGE_URL)
 
-</details>
+**Makerchip waveform / simulation**
+
+![Full Adder waveform — replace with the actual simulation waveform screenshot](ADD_FULL_ADDER_WAVEFORM_IMAGE_URL)
 
 **Block diagram**
 
@@ -450,12 +452,13 @@ module mux2to1(
 endmodule
 ```
 
-<details open>
-<summary><strong>MUX circuit diagram and simulation waveform</strong></summary>
+**MUX circuit diagram**
 
-![MUX diagram and waveform — replace with one combined screenshot if available](ADD_MUX_DIAGRAM_AND_WAVEFORM_IMAGE_URL)
+![MUX circuit diagram — replace with the actual MUX circuit screenshot](ADD_MUX_CIRCUIT_DIAGRAM_IMAGE_URL)
 
-</details>
+**Makerchip waveform / simulation**
+
+![MUX waveform — replace with the actual simulation waveform screenshot](ADD_MUX_WAVEFORM_IMAGE_URL)
 
 #### 4-to-1 MUX
 
@@ -505,12 +508,13 @@ flowchart TD
 
 A hardware design can use two multipliers and an adder to calculate a²+b². A square-root unit or algorithm is needed to calculate c. Select bit widths carefully to avoid overflow and truncation.
 
-<details open>
-<summary><strong>FPGA multiplier design and simulation waveform</strong></summary>
+**FPGA multiplier circuit / design diagram**
 
-![FPGA multiplier diagram and waveform — replace with one combined screenshot if available](ADD_MULTIPLIER_DIAGRAM_AND_WAVEFORM_IMAGE_URL)
+![FPGA multiplier design diagram — replace with the actual design screenshot](ADD_MULTIPLIER_CIRCUIT_DIAGRAM_IMAGE_URL)
 
-</details>
+**Makerchip waveform / simulation**
+
+![FPGA multiplier waveform — replace with the actual simulation waveform screenshot](ADD_MULTIPLIER_WAVEFORM_IMAGE_URL)
 
 ### 2.6 FPGA multiplication
 
@@ -544,12 +548,9 @@ The product is 8 bits wide because the maximum unsigned 4-bit product is 15 × 1
 
 **Design points:** choose correct operand widths, decide signed or unsigned operation, check overflow, and inspect FPGA synthesis/resource reports when available.
 
-<details open>
-<summary><strong>Ripple-carry adder circuit diagram and waveform</strong></summary>
+**Ripple-carry adder circuit diagram and waveform**
 
-![Ripple-carry adder diagram and waveform — replace with one combined screenshot if available](ADD_RIPPLE_CARRY_ADDER_IMAGE_URL)
-
-</details>
+![Ripple-carry adder circuit diagram and waveform — replace with the combined experiment screenshot](ADD_RIPPLE_CARRY_ADDER_DIAGRAM_AND_WAVEFORM_IMAGE_URL)
 
 ### 2.7 Ripple-carry adder
 
